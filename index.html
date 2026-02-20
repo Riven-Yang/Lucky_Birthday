@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎂 Happy Birthday Lucky! — 汉顿和朋友们的生日惊喜 🐟</title>
+  <meta name="description" content="汉顿带着他的朋友们为Lucky准备的生日惊喜专题页面">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Nunito:wght@400;600;700&family=Quicksand:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Floating Bubbles -->
+  <canvas id="bubbles-canvas"></canvas>
+
+  <!-- ===== ENVELOPE OVERLAY ===== -->
+  <div id="envelope-overlay">
+    <div class="envelope-container">
+      <div class="envelope">
+        <div class="envelope-body">
+          <span class="envelope-heart">💌</span>
+          <span class="envelope-label">To: Lucky ♡</span>
+        </div>
+      </div>
+      <button class="open-btn clickable">打开惊喜 ✨</button>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <img class="hero-img" src="assets/hero_characters.png" alt="汉顿和朋友们为Lucky庆生">
+    <h1 class="hero-title">Happy Birthday Lucky!</h1>
+    <p class="hero-sub">🐟 汉顿和朋友们为你准备了一个特别的惊喜 🎉</p>
+    <div class="scroll-hint">🔽</div>
+  </section>
+
+  <!-- ===== CHARACTER BLESSING CARDS ===== -->
+  <section id="characters">
+    <h2 class="section-title">🐟 来自朋友们的祝福</h2>
+    <p class="section-subtitle">点击卡片，翻转查看专属祝福 ✨</p>
+    <div class="cards-grid">
+      <!-- Hangyodon -->
+      <div class="char-card clickable" data-theme="hangyodon">
+        <div class="card-face card-front">
+          <div class="card-img-area">
+            <img src="assets/汉顿.png" alt="汉顿">
+          </div>
+          <h3>汉顿</h3>
+          <p class="card-desc">中国出生的半人鱼。他很会逗人开心，但实际上却是个孤独的浪漫主义者。他一直梦想成为英雄，但不知为何总是事与愿违。</p>
+        </div>
+        <div class="card-face card-back">
+          <div class="char-emoji">🐟</div>
+          <div class="blessing">Lucky！今天是你的生日耶～<br>虽然我总是想当英雄却搞砸，<br>但保护你的笑容这件事<br>我绝不会搞砸！<br>生日快乐！💙</div>
+        </div>
+      </div>
+      <!-- Sayuri -->
+      <div class="char-card clickable" data-theme="sayuri">
+        <div class="card-face card-front">
+          <div class="card-img-area">
+            <img src="assets/小百合.png" alt="小百合">
+          </div>
+          <h3>小百合</h3>
+          <p class="card-desc">一只开朗、精力充沛、乐观、好奇的雌性章鱼。Hangyodon 最好的朋友。</p>
+        </div>
+        <div class="card-face card-back">
+          <div class="char-emoji">🐙</div>
+          <div class="blessing">Lucky 姐姐～<br>你知道吗？<br>全世界最幸运的人<br>就是和你做朋友的人哦！<br>永远爱你～🌸</div>
+        </div>
+      </div>
+      <!-- Otamaro -->
+      <div class="char-card clickable" data-theme="otamaro">
+        <div class="card-face card-front">
+          <div class="card-img-area">
+            <img src="assets/大田鸮.png" alt="大田鸮">
+          </div>
+          <h3>大田鸮</h3>
+          <p class="card-desc">一只蝌蚪男孩。他是个贪吃鬼，没有任何喜好，还喜欢再要一份。</p>
+        </div>
+        <div class="card-face card-back">
+          <div class="char-emoji">🍰</div>
+          <div class="blessing">Lucky！听说今天有蛋糕！<br>虽然我很想全部吃掉...<br>但最大那块留给你！<br>（其他的都是我的嘿嘿）<br>生日快乐！🎂</div>
+        </div>
+      </div>
+      <!-- Itaro -->
+      <div class="char-card clickable" data-theme="itaro">
+        <div class="card-face card-front">
+          <div class="card-img-area">
+            <img src="assets/伊太郎.png" alt="伊太郎">
+          </div>
+          <h3>伊太郎</h3>
+          <p class="card-desc">一个性格一丝不苟、固执得像电脑一样的鱿鱼男孩。他的爱好是发明创造，但他总是发明一些没用的东西。</p>
+        </div>
+        <div class="card-face card-back">
+          <div class="char-emoji">🔧</div>
+          <div class="blessing">Lucky 同学，经我精密计算：<br>你的快乐指数今日应提升300%。<br>我发明了一台"永恒幸福机"——<br>虽然还没成功...<br>但你的笑容就是最好的原型！⚡
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHARACTER CAROUSEL ===== -->
+  <section id="carousel">
+    <h2 class="section-title">🌟 三丽鸥明星送祝福</h2>
+    <p class="section-subtitle">点击角色查看专属祝福气泡 💬</p>
+    <div class="carousel-wrapper">
+      <button class="carousel-arrow carousel-prev clickable" aria-label="上一个">‹</button>
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-item" data-name="Hello Kitty" data-msg="Lucky，生日快乐！今天一定要开开心心的哦～和朋友们在一起的每一天都是最美好的礼物！🎀">
+            <img src="assets/轮播角色/Hellow Kitty.png" alt="Hello Kitty">
+            <span class="carousel-label">Hello Kitty</span>
+          </div>
+          <div class="carousel-item" data-name="Cinnamoroll" data-msg="Lucky～祝你生日快乐！希望你每天都像云朵一样轻盈自在，被温柔和幸福包围着～☁️">
+            <img src="assets/轮播角色/CINNAMOROLL.png" alt="Cinnamoroll">
+            <span class="carousel-label">Cinnamoroll</span>
+          </div>
+          <div class="carousel-item" data-name="Kuromi" data-msg="哼！才不是特地来祝你生日快乐的呢！……不过Lucky你还不错啦，今天就允许你开心一整天吧！💀🖤">
+            <img src="assets/轮播角色/KUROMI.png" alt="Kuromi">
+            <span class="carousel-label">Kuromi</span>
+          </div>
+          <div class="carousel-item" data-name="Pompompurin" data-msg="Lucky，生日快乐汪！今天可以吃很多布丁哦～最喜欢和你一起晒太阳、吃甜食的日子了！🍮">
+            <img src="assets/轮播角色/POMPOMPURIN.png" alt="Pompompurin">
+            <span class="carousel-label">Pompompurin</span>
+          </div>
+          <div class="carousel-item" data-name="Pochacco" data-msg="Lucky！生日快乐！今天要不要跟我一起去冒险呀？带上你最爱的零食，我们出发吧！🐾">
+            <img src="assets/轮播角色/POCHACCO.png" alt="Pochacco">
+            <span class="carousel-label">Pochacco</span>
+          </div>
+          <div class="carousel-item" data-name="Kerokerokeroppi"
+            data-msg="呱呱！Lucky 生日快乐！从池塘那边一路蹦过来祝福你～希望你跟我一样每天都活力满满！🐸">
+            <img src="assets/轮播角色/KEROKEROKEROPPI.png" alt="Kerokerokeroppi">
+            <span class="carousel-label">Kerokerokeroppi</span>
+          </div>
+          <div class="carousel-item" data-name="Tuxedosam"
+            data-msg="Lucky，生日快乐！身为绅士的我，为你准备了一份优雅的祝福。愿你的每一天都像南极的星空一样闪耀✨🐧">
+            <img src="assets/轮播角色/TUXEDOSAM.png" alt="Tuxedosam">
+            <span class="carousel-label">Tuxedosam</span>
+          </div>
+          <div class="carousel-item" data-name="Bad Badtz-Maru"
+            data-msg="切，才不想来呢…不过既然来了就说一句吧——Lucky，生日快乐！以后也要继续当我的对手哦！😤">
+            <img src="assets/轮播角色/BAD BADTZ-MARU.png" alt="Bad Badtz-Maru">
+            <span class="carousel-label">Bad Badtz-Maru</span>
+          </div>
+          <div class="carousel-item" data-name="Ahirunopekke" data-msg="Lucky 生日快乐鸭！虽然我总是迷迷糊糊的，但祝福你的心意是最认真的！嘎嘎～🦆">
+            <img src="assets/轮播角色/AHIRUNOPEKKLE.png" alt="Ahirunopekke">
+            <span class="carousel-label">Ahirunopekke</span>
+          </div>
+          <div class="carousel-item" data-name="Wish Me Mell" data-msg="Lucky～在你许愿的时候我会在旁边守护你哦！愿你所有的愿望都能实现，生日快乐～🌼💫">
+            <img src="assets/轮播角色/WISH ME MELL.png" alt="Wish Me Mell">
+            <span class="carousel-label">Wish Me Mell</span>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-arrow carousel-next clickable" aria-label="下一个">›</button>
+    </div>
+    <!-- dots with progress ring -->
+    <div class="carousel-dots" id="carouselDots"></div>
+  </section>
+
+  <!-- ===== BOUQUET ===== -->
+  <section id="bouquet">
+    <h2 class="section-title">💐 来自海洋的花束</h2>
+    <p class="section-subtitle">点击花束，逐朵绽放每一句祝福 🌸</p>
+    <div class="bouquet-container">
+      <img class="bouquet-img clickable" src="assets/flower_bouquet.png" alt="祝福花束">
+    </div>
+    <div class="blessings-wrap">
+      <span class="blessing-tag">🌹 愿你每天都像花儿一样美丽</span>
+      <span class="blessing-tag">🌸 希望新的一岁充满惊喜与冒险</span>
+      <span class="blessing-tag">🌺 愿所有美好的事物都奔你而来</span>
+      <span class="blessing-tag">🌷 保持可爱，保持热爱，保持期待</span>
+      <span class="blessing-tag">💐 今天的你是全宇宙最闪亮的星</span>
+      <span class="blessing-tag">🏵️ 未来的每一天都是你的花期</span>
+    </div>
+  </section>
+
+  <!-- ===== CAKE ===== -->
+  <section id="cake">
+    <h2 class="section-title">🎂 许个愿望吧！</h2>
+    <p class="section-subtitle">点击按钮吹灭蜡烛，你的愿望一定会实现 🌟</p>
+    <div class="cake-stage">
+      <div class="candle-area">
+        <div class="candle-flame"></div>
+        <div class="candle-flame"></div>
+        <div class="candle-flame"></div>
+      </div>
+      <img class="cake-img" src="assets/birthday_cake.png" alt="生日蛋糕">
+    </div>
+    <br>
+    <button class="blow-btn clickable">🌬️ 吹灭蜡烛！</button>
+  </section>
+
+  <!-- ===== 3D CUBE GALLERY ===== -->
+  <section id="gallery">
+    <h2 class="section-title">📸 Lucky 的精彩瞬间</h2>
+    <p class="section-subtitle">每一面都是一段美好回忆 ✨</p>
+    <div class="cube-viewport">
+      <div class="cube" id="photoCube">
+        <div class="cube-face cube-face-front">
+          <img src="assets/Lucky_photos/IMG_0497.jpg" alt="">
+        </div>
+        <div class="cube-face cube-face-back">
+          <img src="assets/Lucky_photos/IMG_0501.jpg" alt="">
+        </div>
+        <div class="cube-face cube-face-right">
+          <img src="assets/Lucky_photos/IMG_0502.jpg" alt="">
+        </div>
+        <div class="cube-face cube-face-left">
+          <img src="assets/Lucky_photos/IMG_0503.jpg" alt="">
+        </div>
+        <div class="cube-face cube-face-top">
+          <img src="assets/Lucky_photos/IMG_0505.jpg" alt="">
+        </div>
+        <div class="cube-face cube-face-bottom">
+          <img src="assets/Lucky_photos/IMG_0507.jpg" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SPIRAL TIMELINE ===== -->
+  <section id="timeline">
+    <h2 class="section-title">🌊 Lucky 的这一年</h2>
+    <p class="section-subtitle">滑动时间轴，回顾过去一年的精彩故事 📖</p>
+    <div class="timeline-track">
+      <div class="timeline-line"></div>
+      <div class="tl-item" data-icon="🌸">
+        <div class="tl-month">Spring · 三月</div>
+        <div class="tl-title">新的开始</div>
+        <div class="tl-desc">春天的第一缕阳光里，Lucky 开始了全新的旅程。就像汉顿总是想成为英雄一样，她也在追逐自己的梦想。</div>
+      </div>
+      <div class="tl-item" data-icon="🌞">
+        <div class="tl-month">Summer · 六月</div>
+        <div class="tl-title">夏日冒险</div>
+        <div class="tl-desc">在灿烂的阳光下，和朋友们一起去海边玩耍。小百合说："和Lucky在一起的夏天，是最开心的夏天！"</div>
+      </div>
+      <div class="tl-item" data-icon="🍂">
+        <div class="tl-month">Autumn · 九月</div>
+        <div class="tl-title">收获的季节</div>
+        <div class="tl-desc">秋天带来了丰收的喜悦。Lucky 在这个季节里收获了成长和感动，就像一太郎的发明一样——虽然过程曲折，但结果总是温暖的。</div>
+      </div>
+      <div class="tl-item" data-icon="❄️">
+        <div class="tl-month">Winter · 十二月</div>
+        <div class="tl-title">温暖的冬日</div>
+        <div class="tl-desc">冬天虽冷，但有朋友们的陪伴就很温暖。小玉说："冬天最好的事情，就是和Lucky一起吃火锅！"</div>
+      </div>
+      <div class="tl-item" data-icon="🎂">
+        <div class="tl-month">Birthday · 今天</div>
+        <div class="tl-title">属于你的日子！</div>
+        <div class="tl-desc">一整年的故事汇聚到了今天。汉顿和所有朋友们都在这里，只为对你说一句——生日快乐，Lucky！你是我们最珍贵的朋友！💖</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GIFT BOX ===== -->
+  <section id="gift">
+    <h2 class="section-title">🎁 一份特别的礼物</h2>
+    <p class="section-subtitle">点击礼物盒，打开属于你的惊喜 🎀</p>
+    <div class="gift-container">
+      <img class="gift-img clickable" src="assets/gift_box.png" alt="神秘礼物">
+    </div>
+    <div class="gift-message">
+      <h3>🎀 致最特别的你</h3>
+      <p>
+        亲爱的 Lucky，<br><br>
+        在这个特别的日子里，汉顿想对你说：<br><br>
+        "虽然我总是笨手笨脚的，<br>
+        虽然我想当英雄却总是搞砸，<br>
+        但有一件事我永远不会搞砸——<br>
+        那就是珍惜你。"<br><br>
+        🐟🐙🐸🦑<br><br>
+        愿你在新的一岁里，<br>
+        像海洋一样辽阔，像星星一样闪耀，<br>
+        像花朵一样绽放，像阳光一样温暖。<br><br>
+        生日快乐！我们永远爱你！💖✨
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-wave">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+        <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1380,20 1440,30 L1440,60 L0,60 Z" fill="rgba(184,169,232,0.12)" />
+      </svg>
+    </div>
+    <div class="footer-chars">🐟🐙🐸🦑</div>
+    <div class="footer-text">Made with 💙 for Lucky</div>
+    <div class="footer-text" style="margin-top: 8px; font-size: 16px;">— 汉顿和朋友们 —</div>
+    <div class="footer-hearts">♡ ♡ ♡ ♡ ♡</div>
+  </footer>
+
+  <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
