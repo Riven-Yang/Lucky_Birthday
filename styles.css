@@ -734,7 +734,8 @@ section.visible {
 /* Base flower container */
 .flower-unit {
   position: absolute;
-  bottom: 0px;
+  bottom: 60px;
+  /* elevated to be inside wrapper */
   width: 40px;
   height: 180px;
   transform-origin: bottom center;
@@ -753,36 +754,35 @@ section.visible {
   z-index: 5;
 }
 
+/* Rose */
 .flower-unit[data-index="1"] {
   left: 80px;
   transform: rotate(-15deg);
   z-index: 4;
 }
 
+/* Tulip */
 .flower-unit[data-index="2"] {
   left: 180px;
   transform: rotate(15deg);
   z-index: 4;
 }
 
+/* Lily */
 .flower-unit[data-index="3"] {
   left: 40px;
   transform: rotate(-30deg);
   z-index: 3;
 }
 
+/* Eustoma */
 .flower-unit[data-index="4"] {
   left: 220px;
   transform: rotate(30deg);
   z-index: 3;
 }
 
-.flower-unit[data-index="5"] {
-  left: 100px;
-  transform: rotate(0deg);
-  bottom: -20px;
-  z-index: 6;
-}
+/* Sunflower */
 
 /* The stem */
 .flower-stem {
@@ -800,96 +800,384 @@ section.visible {
 .flower-head {
   position: absolute;
   top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: -5px;
   width: 50px;
   height: 50px;
 }
 
-/* Initial petal state (closed bud) */
-.f-petal {
+/* ==========================================================
+   FLOWER TYPES DESIGN
+   ========================================================== */
+
+/* -------------- 0. ROSE (玫瑰) -------------- */
+.type-rose .f-petal {
   position: absolute;
-  width: 30px;
-  height: 30px;
-  background: #ffa8c8;
+  width: 35px;
+  height: 35px;
+  background: #ff4d6d;
   border-radius: 50% 50% 0 50%;
-  box-shadow: 0 0 8px rgba(255, 168, 200, 0.4);
   transform-origin: bottom right;
-  opacity: 0.9;
+  opacity: 0.95;
   transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-/* Grouped tightly to look like a bud */
-.p1 {
-  transform: rotate(45deg) scale(0.4);
+.r-p1 {
+  transform: rotate(0deg) scale(0.3);
   top: 10px;
   left: 10px;
+  z-index: 5;
 }
 
-.p2 {
-  transform: rotate(135deg) scale(0.4);
+.r-p2 {
+  transform: rotate(72deg) scale(0.3);
   top: 10px;
   left: 10px;
+  z-index: 4;
 }
 
-.p3 {
-  transform: rotate(225deg) scale(0.4);
+.r-p3 {
+  transform: rotate(144deg) scale(0.3);
   top: 10px;
   left: 10px;
+  z-index: 3;
 }
 
-.p4 {
-  transform: rotate(315deg) scale(0.4);
+.r-p4 {
+  transform: rotate(216deg) scale(0.3);
   top: 10px;
   left: 10px;
-}
-
-/* The flower center (hidden initially, shows when blooming) */
-.flower-center {
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  width: 20px;
-  height: 20px;
-  background: #ffeb84;
-  border-radius: 50%;
-  box-shadow: inset 0 0 4px #eab125;
-  opacity: 0;
-  transform: scale(0);
-  transition: all 0.4s ease;
-  transition-delay: 0.1s;
   z-index: 2;
 }
 
-/* BLOOM STATE */
-.flower-unit.bloom .f-petal {
-  background: #fff0f5;
-  box-shadow: 0 0 12px rgba(255, 240, 245, 0.6);
+.r-p5 {
+  transform: rotate(288deg) scale(0.3);
+  top: 10px;
+  left: 10px;
+  z-index: 1;
 }
 
-.flower-unit.bloom .p1 {
-  transform: translateY(-16px) translateX(-16px) rotate(45deg) scale(1);
+.type-rose.bloom .r-p1 {
+  transform: translateY(-10px) translateX(-10px) rotate(0deg) scale(1);
 }
 
-.flower-unit.bloom .p2 {
-  transform: translateY(-16px) translateX(16px) rotate(135deg) scale(1);
+.type-rose.bloom .r-p2 {
+  transform: translateY(-3px) translateX(14px) rotate(72deg) scale(1.1);
+  background: #ff758f;
 }
 
-.flower-unit.bloom .p3 {
-  transform: translateY(16px) translateX(16px) rotate(225deg) scale(1);
+.type-rose.bloom .r-p3 {
+  transform: translateY(16px) translateX(8px) rotate(144deg) scale(0.9);
 }
 
-.flower-unit.bloom .p4 {
-  transform: translateY(16px) translateX(-16px) rotate(315deg) scale(1);
+.type-rose.bloom .r-p4 {
+  transform: translateY(16px) translateX(-8px) rotate(216deg) scale(0.9);
+  background: #ff758f;
 }
 
-.flower-unit.bloom .flower-center {
+.type-rose.bloom .r-p5 {
+  transform: translateY(-3px) translateX(-14px) rotate(288deg) scale(1.1);
+}
+
+/* -------------- 1. TULIP (郁金香) -------------- */
+.type-tulip .t-petal {
+  position: absolute;
+  width: 25px;
+  height: 42px;
+  background: #ffb703;
+  border-radius: 50% 50% 20% 20%;
+  transform-origin: bottom center;
+  transition: all 0.6s ease;
+  top: 5px;
+  left: 12px;
+}
+
+.t-p1 {
+  transform: rotate(-10deg) scale(0.5);
+  z-index: 2;
+  background: #fb8500;
+}
+
+.t-p2 {
+  transform: rotate(10deg) scale(0.5);
+  z-index: 1;
+}
+
+.t-p3 {
+  transform: rotate(0deg) scale(0.5);
+  z-index: 3;
+  background: #ffca3a;
+}
+
+.type-tulip.bloom .t-p1 {
+  transform: translateX(-12px) rotate(-35deg) scale(1);
+}
+
+.type-tulip.bloom .t-p2 {
+  transform: translateX(12px) rotate(35deg) scale(1);
+}
+
+.type-tulip.bloom .t-p3 {
+  transform: translateY(5px) scale(1.15);
+}
+
+/* -------------- 2. LILY (百合) -------------- */
+.type-lily .l-petal {
+  position: absolute;
+  width: 14px;
+  height: 44px;
+  background: #ffffff;
+  border-radius: 50% 50% 0 0;
+  transform-origin: bottom center;
+  box-shadow: inset 0 -10px 10px rgba(255, 182, 193, 0.3);
+  transition: all 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  top: 5px;
+  left: 18px;
+}
+
+.l-p1 {
+  transform: rotate(0deg) scale(0.2);
+}
+
+.l-p2 {
+  transform: rotate(72deg) scale(0.2);
+}
+
+.l-p3 {
+  transform: rotate(144deg) scale(0.2);
+}
+
+.l-p4 {
+  transform: rotate(216deg) scale(0.2);
+}
+
+.l-p5 {
+  transform: rotate(288deg) scale(0.2);
+}
+
+.type-lily .l-center {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #8ac926;
+  border-radius: 50%;
+  top: 25px;
+  left: 22px;
+  opacity: 0;
+  transition: 0.5s;
+  z-index: 10;
+}
+
+.type-lily.bloom .l-petal {
+  box-shadow: inset 0 -15px 15px rgba(255, 182, 193, 0.7);
+}
+
+.type-lily.bloom .l-p1 {
+  transform: translateY(-20px) rotate(0deg) scale(1);
+}
+
+.type-lily.bloom .l-p2 {
+  transform: translateY(-6px) translateX(19px) rotate(72deg) scale(1);
+}
+
+.type-lily.bloom .l-p3 {
+  transform: translateY(16px) translateX(12px) rotate(144deg) scale(1);
+}
+
+.type-lily.bloom .l-p4 {
+  transform: translateY(16px) translateX(-12px) rotate(216deg) scale(1);
+}
+
+.type-lily.bloom .l-p5 {
+  transform: translateY(-6px) translateX(-19px) rotate(288deg) scale(1);
+}
+
+.type-lily.bloom .l-center {
   opacity: 1;
-  transform: scale(1);
+  transform: scale(1.5);
+}
+
+/* -------------- 3. EUSTOMA (洋桔梗) -------------- */
+.type-eustoma .e-petal {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  background: #d4c1ee;
+  border-radius: 40% 60% 65% 35%;
+  transform-origin: center;
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.8), 0 0 4px rgba(180, 150, 230, 0.5);
+  transition: all 0.8s ease-out;
+  top: 8px;
+  left: 8px;
+}
+
+.e-p1 {
+  transform: scale(0.2) rotate(0deg);
+  z-index: 4;
+}
+
+.e-p2 {
+  transform: scale(0.2) rotate(90deg);
+  z-index: 3;
+  background: #e0d0f5;
+}
+
+.e-p3 {
+  transform: scale(0.2) rotate(180deg);
+  z-index: 2;
+}
+
+.e-p4 {
+  transform: scale(0.2) rotate(270deg);
+  z-index: 1;
+  background: #e0d0f5;
+}
+
+.type-eustoma .e-center {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #e9f5db;
+  border-radius: 50%;
+  top: 20px;
+  left: 20px;
+  opacity: 0;
+  z-index: 5;
+  transition: 0.6s;
+}
+
+.type-eustoma.bloom .e-p1 {
+  transform: scale(1) translateX(-6px) translateY(-6px) rotate(20deg);
+}
+
+.type-eustoma.bloom .e-p2 {
+  transform: scale(1) translateX(6px) translateY(-6px) rotate(110deg);
+}
+
+.type-eustoma.bloom .e-p3 {
+  transform: scale(1) translateX(6px) translateY(6px) rotate(200deg);
+}
+
+.type-eustoma.bloom .e-p4 {
+  transform: scale(1) translateX(-6px) translateY(6px) rotate(290deg);
+}
+
+.type-eustoma.bloom .e-center {
+  opacity: 1;
+}
+
+/* -------------- 4. SUNFLOWER (向日葵) -------------- */
+.type-sunflower .s-petals {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  background: #ffd166;
+  top: 3px;
+  left: 3px;
+  border-radius: 10%;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: scale(0.2) rotate(0deg);
+}
+
+.type-sunflower .s-petals::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ffd166;
+  border-radius: 10%;
+  transform: rotate(45deg);
+}
+
+.type-sunflower .s-center {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: #603808;
+  border-radius: 50%;
+  top: 14px;
+  left: 14px;
+  opacity: 0;
+  transition: 0.5s;
+  z-index: 2;
+  border: 2px dashed #3a1c02;
+}
+
+.type-sunflower.bloom .s-petals {
+  transform: scale(1.1) rotate(22.5deg);
+}
+
+.type-sunflower.bloom .s-center {
+  opacity: 1;
 }
 
 .flower-unit.bloom {
   cursor: default;
+}
+
+/* ==========================================================
+   WRAPPER PAPER (包装纸)
+   ========================================================== */
+.bouquet-wrapper-back {
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 100px solid transparent;
+  border-right: 100px solid transparent;
+  border-top: 150px solid rgba(200, 180, 160, 0.8);
+  z-index: 1;
+}
+
+.bouquet-wrapper-front {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 110px solid transparent;
+  border-right: 110px solid transparent;
+  border-top: 160px solid #e0cda7;
+  z-index: 10;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
+}
+
+.bouquet-ribbon {
+  position: absolute;
+  bottom: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 14px;
+  background: #ffb6c1;
+  z-index: 11;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.bouquet-ribbon::before,
+.bouquet-ribbon::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  width: 14px;
+  height: 35px;
+  background: #ffb6c1;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.bouquet-ribbon::before {
+  left: 4px;
+  transform: rotate(25deg);
+}
+
+.bouquet-ribbon::after {
+  right: 4px;
+  transform: rotate(-25deg);
 }
 
 .petal {
