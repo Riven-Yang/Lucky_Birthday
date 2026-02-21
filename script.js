@@ -339,21 +339,112 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /* ========== 7. CAKE — BLOW CANDLES ========== */
-  const blowBtn = $('.blow-btn');
-  const flames = $$('.candle-flame');
-  if (blowBtn) {
-    blowBtn.addEventListener('click', () => {
-      flames.forEach((f, i) => {
-        setTimeout(() => f.classList.add('blown'), i * 200);
+  /* ========== 7. INTERACTIVE CAKE ========== */
+  (() => {
+    const btnBuild = $('#btnBuildCake');
+    const hint = $('#cakeHint');
+    const celebration = $('#cakeCelebration');
+    const layers = $$('.cake-hidden');
+    const candleUnits = $$('.candle-unit');
+    const flames = $$('.candle-flame-new');
+    const fruitLayer = $('.layer-fruits');
+    const bottomCreamLayer = $('.layer-bottom-cream');
+    const topCreamLayer = $('.layer-top-cream');
+    const creamMorphDurationMs = 1600;
+    const startCreamMorph = (id) => {
+      const anim = document.getElementById(id);
+      if (!anim || typeof anim.beginElement !== 'function') return;
+      anim.beginElement();
+    };
+
+    if (!btnBuild) return;
+
+    let candlesBlown = 0;
+
+    // Stage 1: Build cake — drop layers one by one
+    btnBuild.addEventListener('click', () => {
+      btnBuild.classList.add('hidden');
+      hint.textContent = '蛋糕正在准备中…… ✨';
+
+      // Add drop-in to all layers at once (CSS animation-delay handles stagger)
+      layers.forEach(layer => {
+        if (layer === fruitLayer) return;
+        layer.classList.add('drop-in');
       });
+      let bottomMorphDone = false;
+      let topLayerLanded = false;
+      let topMorphStarted = false;
+      const maybeStartTopMorph = () => {
+        if (topMorphStarted || !bottomMorphDone || !topLayerLanded) return;
+        topMorphStarted = true;
+        setTimeout(() => startCreamMorph('topCreamMorph'), 30);
+      };
+      if (bottomCreamLayer) {
+        bottomCreamLayer.addEventListener('animationend', (e) => {
+          if (e.animationName !== 'creamDrop') return;
+          startCreamMorph('bottomCreamMorph');
+          setTimeout(() => {
+            bottomMorphDone = true;
+            if (fruitLayer) fruitLayer.classList.add('drop-in');
+            maybeStartTopMorph();
+          }, creamMorphDurationMs);
+        }, { once: true });
+      }
+      if (topCreamLayer) {
+        topCreamLayer.addEventListener('animationend', (e) => {
+          if (e.animationName !== 'creamDrop') return;
+          topLayerLanded = true;
+          maybeStartTopMorph();
+        }, { once: true });
+      }
+
+      // After all 6 layers have landed (last layer delay 3.4s + animation 0.8s)
       setTimeout(() => {
-        blowBtn.classList.add('hidden');
-        launchConfetti();
-        launchFireworks();
-      }, flames.length * 200 + 300);
+        // Stage 2: Prompt to make a wish
+        hint.textContent = '✨ 闭上眼睛许个愿望吧……';
+
+        setTimeout(() => {
+          hint.textContent = '现在点击蜡烛吹灭它们 🌬️';
+          // Make entire candle units clickable (bigger area)
+          candleUnits.forEach((unit, i) => {
+            unit.classList.add('clickable');
+
+            unit.addEventListener('click', () => {
+              const flame = flames[i];
+              if (!flame || flame.classList.contains('blown')) return;
+
+              // Blow out this candle
+              flame.classList.add('blown');
+              unit.classList.remove('clickable');
+
+              // Trigger smoke puff
+              const smoke = unit.querySelector('.smoke');
+              if (smoke) smoke.classList.add('puff');
+
+              candlesBlown++;
+
+              // Stage 4: All candles blown
+              if (candlesBlown >= flames.length) {
+                setTimeout(() => {
+                  hint.textContent = '🎉 愿望一定会实现的！';
+                  launchConfetti();
+                  launchFireworks();
+
+                  // Show celebration text
+                  celebration.classList.remove('hidden');
+
+                  // Hide celebration after 5s
+                  setTimeout(() => {
+                    celebration.classList.add('hidden');
+                  }, 5000);
+                }, 400);
+              }
+            });
+          });
+        }, 2000);
+      }, 4200);
     });
-  }
+  })();
 
   /* ========== 8. 3D PHOTO CUBE ========== */
   (() => {
@@ -371,29 +462,117 @@ document.addEventListener('DOMContentLoaded', () => {
       'IMG_0541.jpg', 'IMG_0543.jpg', 'IMG_0545.jpg', 'IMG_0547.jpg'
     ];
     const basePath = 'assets/Lucky_photos/';
-    const faces = [...$$('#photoCube .cube-face img')];
-    let idx = 0; // sequential index into photos
+    const faces = [...$$('#photoCube .cube-face')];
 
-    // Assign initial photos in order
-    faces.forEach(img => {
+    // Normal vectors for each face (Front, Back, Right, Left, Top, Bottom)
+    const normals = [
+      { x: 0, y: 0, z: 1 },
+      { x: 0, y: 0, z: -1 },
+      { x: 1, y: 0, z: 0 },
+      { x: -1, y: 0, z: 0 },
+      { x: 0, y: -1, z: 0 },
+      { x: 0, y: 1, z: 0 }
+    ];
+
+    let idx = 0;
+    const isHidden = [false, false, false, false, false, false];
+
+    // Assign initial photos
+    faces.forEach((face) => {
+      const img = face.querySelector('img');
       img.src = basePath + photos[idx % photos.length];
       idx++;
     });
 
-    // On each full rotation cycle, advance to the next 6 photos
-    cube.addEventListener('animationiteration', () => {
-      faces.forEach(img => {
-        img.style.opacity = '0';
-        const nextSrc = basePath + photos[idx % photos.length];
-        idx++;
-        setTimeout(() => {
-          img.src = nextSrc;
-          img.onload = () => { img.style.opacity = '1'; };
-          // Fallback if already cached
-          if (img.complete) img.style.opacity = '1';
-        }, 250);
+    // --- JS-driven rotation with alternating diagonal axes ---
+    const diagonals = [
+      [1, 1, 1],    // diagonal A: upper-right
+      [-1, 1, -1],  // diagonal B: reverse crossing direction
+    ];
+    let diagIndex = 0;
+    let progress = 0;              // 0..1, progress through current 2-loop phase
+    const phaseDuration = 14000;   // 14s per phase (2 full rotations)
+    let lastTime = null;
+    let isPaused = false;
+    let speedMultiplier = 1;
+
+    // Smooth ease-in-out so it decelerates at axis switch points
+    function easeInOut(t) {
+      return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    }
+
+    function tick(timestamp) {
+      if (!lastTime) lastTime = timestamp;
+      const dt = timestamp - lastTime;
+      lastTime = timestamp;
+
+      if (!isPaused) {
+        progress += (dt / phaseDuration) * speedMultiplier;
+        if (progress >= 1) {
+          progress -= 1;
+          diagIndex = (diagIndex + 1) % diagonals.length;
+        }
+
+        const eased = easeInOut(progress);
+        const angle = eased * 720;
+        const d = diagonals[diagIndex];
+        cube.style.transform = 'rotate3d(' + d[0] + ',' + d[1] + ',' + d[2] + ',' + angle + 'deg)';
+      }
+
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    // --- Face visibility detection (reads the live transform matrix) ---
+    function getMatrix(el) {
+      const transform = window.getComputedStyle(el).transform;
+      if (!transform || transform === 'none') return null;
+      if (transform.startsWith('matrix3d')) {
+        return transform.match(/matrix3d\((.+)\)/)[1].split(', ').map(parseFloat);
+      } else if (transform.startsWith('matrix')) {
+        const m = transform.match(/matrix\((.+)\)/)[1].split(', ').map(parseFloat);
+        return [m[0], m[1], 0, 0, m[2], m[3], 0, 0, 0, 0, 1, 0, m[4], m[5], 0, 1];
+      }
+      return null;
+    }
+
+    setInterval(() => {
+      const matrix = getMatrix(cube);
+      if (!matrix) return;
+
+      faces.forEach((face, i) => {
+        const n = normals[i];
+        const transformedZ = matrix[2] * n.x + matrix[6] * n.y + matrix[10] * n.z;
+
+        if (transformedZ < -0.1 && !isHidden[i]) {
+          isHidden[i] = true;
+          const img = face.querySelector('img');
+          img.src = basePath + photos[idx % photos.length];
+          idx++;
+        } else if (transformedZ > 0 && isHidden[i]) {
+          isHidden[i] = false;
+        }
       });
-    });
+    }, 250);
+
+    // --- Controls ---
+    const btnPause = $('#btn-pause');
+    const btnSpeed = $('#btn-speed');
+
+    if (btnPause) {
+      btnPause.addEventListener('click', () => {
+        isPaused = !isPaused;
+        if (!isPaused) lastTime = null; // reset dt to avoid jump after pause
+        btnPause.innerHTML = isPaused ? '继续旋转' : '暂停旋转';
+      });
+    }
+
+    if (btnSpeed) {
+      btnSpeed.addEventListener('click', () => {
+        speedMultiplier = speedMultiplier === 1 ? 2 : 1;
+        btnSpeed.innerHTML = speedMultiplier > 1 ? '恢复正常' : '加速旋转';
+      });
+    }
   })();
 
   /* ========== 9. GIFT BOX ========== */
