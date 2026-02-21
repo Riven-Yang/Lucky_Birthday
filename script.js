@@ -302,16 +302,27 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ========== 6. BOUQUET BLESSINGS ========== */
-  const bouquetImg = $('.bouquet-img');
-  if (bouquetImg) {
-    let bloomCount = 0;
-    const bTags = $$('.blessing-tag');
-    bouquetImg.addEventListener('click', () => {
-      if (bloomCount < bTags.length) {
-        bTags[bloomCount].classList.add('show');
-        spawnPetals(bouquetImg);
-        bloomCount++;
-      }
+  const flowerUnits = $$('.flower-unit');
+  const bTags = $$('.blessing-tag');
+
+  if (flowerUnits.length > 0) {
+    flowerUnits.forEach(flower => {
+      flower.addEventListener('click', () => {
+        // Only bloom once
+        if (flower.classList.contains('bloom')) return;
+
+        // Trigger bloom animation
+        flower.classList.add('bloom');
+
+        // Show corresponding blessing
+        const index = parseInt(flower.getAttribute('data-index'));
+        if (bTags[index]) {
+          bTags[index].classList.add('show');
+        }
+
+        // Spawn petals from this specific flower
+        spawnPetals(flower);
+      });
     });
   }
 
