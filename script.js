@@ -380,21 +380,31 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => startCreamMorph('topCreamMorph'), 30);
       };
       if (bottomCreamLayer) {
-        bottomCreamLayer.addEventListener('animationend', (e) => {
+        bottomCreamLayer.addEventListener('animationstart', (e) => {
           if (e.animationName !== 'creamDrop') return;
-          startCreamMorph('bottomCreamMorph');
+
+          // Trigger morph slightly BEFORE drop finishes (450ms into 600ms drop)
+          // This creates a seamless "splat" overlap
           setTimeout(() => {
-            bottomMorphDone = true;
-            if (fruitLayer) fruitLayer.classList.add('drop-in');
-            maybeStartTopMorph();
-          }, creamMorphDurationMs);
+            startCreamMorph('bottomCreamMorph');
+            setTimeout(() => {
+              bottomMorphDone = true;
+              if (fruitLayer) fruitLayer.classList.add('drop-in');
+              maybeStartTopMorph();
+            }, creamMorphDurationMs);
+          }, 450);
         }, { once: true });
       }
+
       if (topCreamLayer) {
-        topCreamLayer.addEventListener('animationend', (e) => {
+        topCreamLayer.addEventListener('animationstart', (e) => {
           if (e.animationName !== 'creamDrop') return;
-          topLayerLanded = true;
-          maybeStartTopMorph();
+
+          // Same overlap technique for top cream
+          setTimeout(() => {
+            topLayerLanded = true;
+            maybeStartTopMorph();
+          }, 450);
         }, { once: true });
       }
 
