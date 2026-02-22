@@ -1,0 +1,232 @@
+/* ===== CHARACTER CARDS (Sanrio Style) ===== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  perspective: 1000px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.char-card {
+  height: 360px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.char-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 3px solid transparent;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ---- hover 边框效果 ---- */
+.char-card:hover .card-front {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* 每个角色的主体色（卡片随角色主色） */
+.char-card[data-theme="hangyodon"] {
+  --card-accent: #2FA1CB;
+  --card-bg: #E6F8FF;
+  --card-bg-alt: #EAF7FA;
+}
+
+.char-card[data-theme="sayuri"] {
+  --card-accent: #E383A8;
+  --card-bg: #FFF0F0;
+  --card-bg-alt: #FFEAF0;
+}
+
+.char-card[data-theme="otamaro"] {
+  --card-accent: #EFC128;
+  --card-bg: #FFFBE0;
+  --card-bg-alt: #FDF7D5;
+}
+
+.char-card[data-theme="itaro"] {
+  --card-accent: #5292E5;
+  --card-bg: #EDF1F7;
+  --card-bg-alt: #E7F7FF;
+}
+
+.char-card[data-theme]:hover .card-front,
+.char-card[data-theme]:hover .card-back {
+  border-color: var(--card-accent);
+}
+
+/* ---- 正面 ---- */
+.card-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 18px 24px;
+  height: 100%;
+}
+
+.char-card[data-theme] .card-front {
+  background: linear-gradient(165deg, var(--card-bg) 0%, var(--card-bg-alt) 100%);
+}
+
+.card-img-area {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.card-front img {
+  max-width: 150px;
+  max-height: 170px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  transition: transform 0.4s ease;
+}
+
+.char-card:hover .card-front img {
+  transform: scale(1.06);
+}
+
+.card-front h3 {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 8px 0 6px;
+  text-align: center;
+}
+
+.char-card[data-theme] .card-front h3 {
+  color: var(--card-accent);
+}
+
+.card-front .card-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-light);
+  margin: 0;
+  text-align: center;
+  padding: 0 4px;
+}
+
+/* ---- 背面（同色系浅底 + 深色文字，保持视觉统一） ---- */
+.card-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 22px;
+  text-align: center;
+  border-radius: 14px;
+}
+
+.char-card[data-theme] .card-back {
+  background: linear-gradient(165deg, var(--card-bg) 0%, var(--card-bg-alt) 100%);
+  color: var(--text);
+}
+
+.card-back .blessing {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.card-back .char-emoji {
+  font-size: 48px;
+  margin-bottom: 14px;
+}
+
+/* ---- 响应式 ---- */
+@media (max-width: 900px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 900px) {
+  section:not(#hero):not(#handon-parade) {
+    border-radius: 30px;
+    margin-top: 24px;
+  }
+
+  .theme-copy {
+    display: none;
+  }
+
+  .parallax-doodles {
+    opacity: 0.32;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 7vw, 42px);
+  }
+
+  .section-subtitle {
+    font-size: clamp(14px, 3.2vw, 20px);
+    padding: 9px 18px 10px;
+    margin-bottom: 34px;
+  }
+}
+
+@media (max-width: 640px) {
+  .parallax-blob {
+    opacity: 0.82;
+  }
+
+  .blob-1 {
+    height: 36vh;
+  }
+
+  .blob-2 {
+    height: 44vh;
+  }
+
+  .blob-3 {
+    height: 42vh;
+  }
+
+  .hero-theme-copy {
+    margin-bottom: 74px;
+    border-radius: 22px;
+    padding: 10px 12px;
+    max-width: min(90vw, 520px);
+  }
+
+  .hero-theme-copy svg {
+    width: min(148px, 52vw);
+  }
+
+  .scroll-hint {
+    bottom: 24px;
+  }
+
+  .scroll-hint-text {
+    font-size: 10px;
+    padding: 6px 11px;
+  }
+}
+

@@ -1,0 +1,249 @@
+/* ===== CHARACTER CAROUSEL ===== */
+#carousel {
+  text-align: center;
+  overflow: visible;
+  position: relative;
+}
+
+.carousel-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 1060px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.carousel-viewport {
+  overflow: hidden;
+  width: 900px;
+  max-width: calc(100vw - 120px);
+}
+
+.carousel-track {
+  display: flex;
+  will-change: transform;
+}
+
+.carousel-item {
+  flex: 0 0 180px;
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 10px 12px;
+  cursor: pointer;
+  position: relative;
+}
+
+.carousel-item img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.06));
+}
+
+.carousel-item:hover img {
+  animation: charBounce 0.5s ease;
+}
+
+.carousel-label {
+  margin-top: 10px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* 左右箭头 */
+.carousel-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--lavender);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.carousel-arrow:hover {
+  background: linear-gradient(135deg, var(--lavender), var(--pink));
+  color: white;
+  border-color: transparent;
+  transform: scale(1.1);
+}
+
+/* 圆点导航（带旋转进度环） */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.carousel-dot {
+  width: 28px;
+  height: 28px;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-dot .dot-inner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sky);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.carousel-dot.active .dot-inner {
+  background: var(--lavender);
+  transform: scale(1.2);
+}
+
+/* SVG 进度环 */
+.carousel-dot svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  transform: rotate(-90deg);
+}
+
+.carousel-dot svg circle {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2;
+  r: 12;
+  cx: 14;
+  cy: 14;
+  stroke-dasharray: 75.4;
+  stroke-dashoffset: 75.4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0s linear;
+}
+
+.carousel-dot.active svg circle {
+  stroke: var(--lavender);
+  animation: dotProgress 5s linear forwards;
+}
+
+@keyframes dotProgress {
+  from {
+    stroke-dashoffset: 75.4;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* hover 弹跳动画 */
+@keyframes charBounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(-14px);
+  }
+
+  45% {
+    transform: translateY(0);
+  }
+
+  65% {
+    transform: translateY(-8px);
+  }
+
+  80% {
+    transform: translateY(0);
+  }
+}
+
+/* 角色头顶对话气泡（绝对定位在 #carousel 内，不受 viewport 裁切） */
+.char-bubble {
+  position: absolute;
+  width: 220px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 6px 24px var(--shadow);
+  opacity: 0;
+  transform: scale(0.85) translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+  z-index: 30;
+  text-align: left;
+}
+
+.char-bubble.show {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+
+/* 气泡下方小三角 */
+.char-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid rgba(255, 255, 255, 0.95);
+}
+
+.char-bubble-name {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--lavender);
+  margin-bottom: 4px;
+}
+
+.char-bubble-text {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .carousel-item {
+    flex: 0 0 33.33%;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-item {
+    flex: 0 0 50%;
+  }
+
+  .carousel-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+}
+

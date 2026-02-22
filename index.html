@@ -18,6 +18,40 @@
   <!-- Floating Bubbles -->
   <canvas id="bubbles-canvas"></canvas>
 
+  <!-- Multi-layer Parallax Background -->
+  <div class="story-parallax-bg" aria-hidden="true">
+    <div class="parallax-blob blob-1" data-depth="0.03" data-drift="18"></div>
+    <div class="parallax-blob blob-2" data-depth="0.08" data-drift="-22"></div>
+    <div class="parallax-blob blob-3" data-depth="0.12" data-drift="16"></div>
+    <div class="parallax-blob blob-4" data-depth="0.16" data-drift="-12"></div>
+
+    <svg class="parallax-doodles doodles-1" data-depth="0.1" data-drift="10" viewBox="0 0 440 160" preserveAspectRatio="none">
+      <g fill="none" stroke="#71C6D6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M64 98c24 0 24-36 0-36s-24 36 0 36Z" />
+        <path d="M50 80h28M64 66v28" />
+        <path d="M152 46c8 0 8-12 0-12s-8 12 0 12Z" />
+        <path d="M226 116c12-30 48-30 60 0" />
+        <path d="M208 134c18-10 42-10 62 0" />
+        <path d="M340 42c22 0 22-30 0-30s-22 30 0 30Z" />
+      </g>
+    </svg>
+
+    <svg class="parallax-doodles doodles-2" data-depth="0.14" data-drift="-14" viewBox="0 0 460 180" preserveAspectRatio="none">
+      <g fill="none" stroke="#E383A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M68 58c18-22 52-22 70 0" />
+        <path d="M92 52c-10-12-30-10-38 3" />
+        <path d="M122 52c10-12 30-10 38 3" />
+        <path d="M248 126c26 0 26-36 0-36s-26 36 0 36Z" />
+        <path d="M244 74v12M252 74v12" />
+        <path d="M340 152c10-14 30-14 40 0" />
+      </g>
+    </svg>
+
+    <div class="theme-copy copy-left" data-depth="0.05">SEA OF WISHES</div>
+    <div class="theme-copy copy-right" data-depth="0.09">LUCKY BIRTHDAY PARADE</div>
+
+  </div>
+
   <!-- ===== ENVELOPE OVERLAY ===== -->
   <div id="envelope-overlay">
     <div class="envelope-container">
@@ -36,13 +70,23 @@
     <img class="hero-img" src="assets/hero_characters.png" alt="汉顿和朋友们为Lucky庆生">
     <h1 class="hero-title">Happy Birthday Lucky!</h1>
     <p class="hero-sub">🐟 汉顿和朋友们为你准备了一个特别的惊喜 🎉</p>
-    <div class="scroll-hint">🔽</div>
+    <div class="hero-theme-copy">
+      <svg viewBox="0 0 220 32" aria-hidden="true">
+        <path d="M6 20c12-12 28-12 40 0M54 20c12-12 28-12 40 0M102 20c12-12 28-12 40 0M150 20c12-12 28-12 40 0" />
+      </svg>
+      <p class="hero-copy-en">SEA BREEZE · COLOR BLOCK STAGE · FRIENDSHIP WISHES</p>
+      <p class="hero-copy-cn">滑动时色块层层遮挡展开，让每段祝福像舞台剧一样登场</p>
+    </div>
+    <div class="scroll-hint" aria-label="向下滑动查看更多">
+      <span class="scroll-hint-text">向下滑动</span>
+      <span class="scroll-hint-arrow" aria-hidden="true"></span>
+    </div>
   </section>
 
   <!-- ===== CHARACTER BLESSING CARDS ===== -->
   <section id="characters">
-    <h2 class="section-title">🐟 来自朋友们的祝福</h2>
-    <p class="section-subtitle">点击卡片，翻转查看专属祝福 ✨</p>
+    <h2 class="section-title">来自朋友们的祝福</h2>
+    <p class="section-subtitle">点击卡片，翻转查看专属祝福</p>
     <div class="cards-grid">
       <!-- Hangyodon -->
       <div class="char-card clickable" data-theme="hangyodon">
@@ -106,8 +150,8 @@
 
   <!-- ===== CHARACTER CAROUSEL ===== -->
   <section id="carousel">
-    <h2 class="section-title">🌟 三丽鸥明星送祝福</h2>
-    <p class="section-subtitle">点击角色查看专属祝福气泡 💬</p>
+    <h2 class="section-title">三丽鸥明星送祝福</h2>
+    <p class="section-subtitle">点击角色查看专属祝福气泡</p>
     <div class="carousel-wrapper">
       <button class="carousel-arrow carousel-prev clickable" aria-label="上一个">‹</button>
       <div class="carousel-viewport">
@@ -165,65 +209,99 @@
 
   <!-- ===== BOUQUET ===== -->
   <section id="bouquet">
-    <h2 class="section-title">💐 来自海洋的花束</h2>
-    <p class="section-subtitle">点击花束，逐朵绽放每一句祝福 🌸</p>
+    <h2 class="section-title">来自海洋的花束</h2>
+    <p class="section-subtitle">点击花朵，逐朵绽放每一句祝福</p>
     <div class="bouquet-container">
-      <div class="interactive-bouquet wrapped">
+      <div class="interactive-bouquet">
         <div class="bouquet-wrapper-back"></div>
 
         <!-- Flower 0: Rose (玫瑰) -->
         <div class="flower-unit type-rose" data-index="0">
-          <div class="flower-stem"></div>
+          <div class="flower-stem">
+            <div class="stem-leaf stem-leaf-l"></div>
+            <div class="stem-leaf stem-leaf-r"></div>
+          </div>
+          <div class="flower-glow"></div>
           <div class="flower-head">
             <div class="f-petal r-p1"></div>
             <div class="f-petal r-p2"></div>
             <div class="f-petal r-p3"></div>
             <div class="f-petal r-p4"></div>
             <div class="f-petal r-p5"></div>
-            <div class="flower-center"></div>
+            <div class="f-petal r-p6"></div>
+            <div class="f-petal r-p7"></div>
+            <div class="flower-center rose-center"></div>
           </div>
         </div>
 
         <!-- Flower 1: Tulip (郁金香) -->
         <div class="flower-unit type-tulip" data-index="1">
-          <div class="flower-stem"></div>
+          <div class="flower-stem">
+            <div class="stem-leaf stem-leaf-l"></div>
+          </div>
+          <div class="flower-glow"></div>
           <div class="flower-head">
             <div class="t-petal t-p1"></div>
             <div class="t-petal t-p2"></div>
             <div class="t-petal t-p3"></div>
+            <div class="t-petal t-p4"></div>
           </div>
         </div>
 
         <!-- Flower 2: Lily (百合) -->
         <div class="flower-unit type-lily" data-index="2">
-          <div class="flower-stem"></div>
+          <div class="flower-stem">
+            <div class="stem-leaf stem-leaf-l"></div>
+            <div class="stem-leaf stem-leaf-r"></div>
+          </div>
+          <div class="flower-glow"></div>
           <div class="flower-head">
             <div class="l-petal l-p1"></div>
             <div class="l-petal l-p2"></div>
             <div class="l-petal l-p3"></div>
             <div class="l-petal l-p4"></div>
             <div class="l-petal l-p5"></div>
+            <div class="l-petal l-p6"></div>
             <div class="l-center"></div>
           </div>
         </div>
 
         <!-- Flower 3: Eustoma (洋桔梗) -->
         <div class="flower-unit type-eustoma" data-index="3">
-          <div class="flower-stem"></div>
+          <div class="flower-stem">
+            <div class="stem-leaf stem-leaf-r"></div>
+          </div>
+          <div class="flower-glow"></div>
           <div class="flower-head">
             <div class="e-petal e-p1"></div>
             <div class="e-petal e-p2"></div>
             <div class="e-petal e-p3"></div>
             <div class="e-petal e-p4"></div>
+            <div class="e-petal e-p5"></div>
             <div class="e-center"></div>
           </div>
         </div>
 
         <!-- Flower 4: Sunflower (向日葵) -->
         <div class="flower-unit type-sunflower" data-index="4">
-          <div class="flower-stem"></div>
+          <div class="flower-stem">
+            <div class="stem-leaf stem-leaf-l"></div>
+            <div class="stem-leaf stem-leaf-r"></div>
+          </div>
+          <div class="flower-glow"></div>
           <div class="flower-head">
-            <div class="s-petals"></div> <!-- Ring of petals -->
+            <div class="sf-petal" style="--i:0"></div>
+            <div class="sf-petal" style="--i:1"></div>
+            <div class="sf-petal" style="--i:2"></div>
+            <div class="sf-petal" style="--i:3"></div>
+            <div class="sf-petal" style="--i:4"></div>
+            <div class="sf-petal" style="--i:5"></div>
+            <div class="sf-petal" style="--i:6"></div>
+            <div class="sf-petal" style="--i:7"></div>
+            <div class="sf-petal" style="--i:8"></div>
+            <div class="sf-petal" style="--i:9"></div>
+            <div class="sf-petal" style="--i:10"></div>
+            <div class="sf-petal" style="--i:11"></div>
             <div class="s-center"></div>
           </div>
         </div>
@@ -241,10 +319,73 @@
     </div>
   </section>
 
+  <!-- ===== HANDON PARADE ===== -->
+  <section id="handon-parade">
+    <div class="parade-track">
+        <div class="parade-item"><img src="assets/汉顿轮播/打招呼.png" alt="打招呼" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/侧身.png" alt="侧身" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/四叶草.png" alt="四叶草" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/跳跃.png" alt="跳跃" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/发呆.png" alt="发呆" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/弹吉他.png" alt="弹吉他" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/拥抱.png" alt="拥抱" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/蛋糕.png" alt="蛋糕" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/礼物.png" alt="礼物" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/倾倒.png" alt="倾倒" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/趴下.png" alt="趴下" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/挥手.png" alt="挥手" loading="lazy"></div>
+        <!-- Duplicated for seamless loop -->
+        <div class="parade-item"><img src="assets/汉顿轮播/打招呼.png" alt="打招呼" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/侧身.png" alt="侧身" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/四叶草.png" alt="四叶草" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/跳跃.png" alt="跳跃" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/发呆.png" alt="发呆" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/弹吉他.png" alt="弹吉他" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/拥抱.png" alt="拥抱" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/蛋糕.png" alt="蛋糕" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/礼物.png" alt="礼物" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/倾倒.png" alt="倾倒" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/趴下.png" alt="趴下" loading="lazy"></div>
+        <div class="parade-item"><img src="assets/汉顿轮播/挥手.png" alt="挥手" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- ===== 3D CUBE GALLERY ===== -->
+  <section id="gallery">
+    <h2 class="section-title">Lucky 的精彩瞬间</h2>
+    <p class="section-subtitle">每一面都是一段美好回忆</p>
+    <div class="cube-viewport">
+      <div class="cube" id="photoCube">
+        <div class="cube-face cube-face-front">
+          <img src="assets/Lucky_photos/IMG_0497.jpg" alt="">
+        </div>
+        <div class="cube-face cube-face-back">
+          <img src="assets/Lucky_photos/IMG_0501.jpg" alt="">
+        </div>
+        <div class="cube-face cube-face-right">
+          <img src="assets/Lucky_photos/IMG_0502.jpg" alt="">
+        </div>
+        <div class="cube-face cube-face-left">
+          <img src="assets/Lucky_photos/IMG_0503.jpg" alt="">
+        </div>
+        <div class="cube-face cube-face-top">
+          <img src="assets/Lucky_photos/IMG_0505.jpg" alt="">
+        </div>
+        <div class="cube-face cube-face-bottom">
+          <img src="assets/Lucky_photos/IMG_0507.jpg" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="cube-controls">
+      <button class="cube-control-btn clickable" id="btn-pause">暂停旋转</button>
+      <button class="cube-control-btn clickable" id="btn-speed">加速旋转</button>
+    </div>
+  </section>
+
   <!-- ===== CAKE ===== -->
   <section id="cake">
-    <h2 class="section-title">🎂 许个愿望吧！</h2>
-    <p class="section-subtitle cake-subtitle" id="cakeHint">点击下方按钮，准备你的专属蛋糕 🍰</p>
+    <h2 class="section-title">许个愿望吧</h2>
+    <p class="section-subtitle cake-subtitle" id="cakeHint">点击下方按钮，准备你的专属蛋糕</p>
 
     <div class="cake-builder">
       <!-- Plate (always visible) -->
@@ -257,11 +398,11 @@
       <div class="cake-layer layer-bottom-body cake-hidden">
         <div class="tier-body"></div>
         <div class="tier-dots">
-          <span style="background:#bfe9ff"></span>
-          <span style="background:#c8f7d4"></span>
-          <span style="background:#fff0a6"></span>
-          <span style="background:#ffd3ef"></span>
-          <span style="background:#cdb8ff"></span>
+          <span style="background:#F8D347"></span>
+          <span style="background:#FFCBA4"></span>
+          <span style="background:#FFE4A0"></span>
+          <span style="background:#D4941A"></span>
+          <span style="background:#FFAA7A"></span>
         </div>
       </div>
 
@@ -360,76 +501,10 @@
     <button class="blow-btn clickable" id="btnBuildCake">🍰 准备蛋糕</button>
   </section>
 
-  <!-- ===== 3D CUBE GALLERY ===== -->
-  <section id="gallery">
-    <h2 class="section-title">📸 Lucky 的精彩瞬间</h2>
-    <p class="section-subtitle">每一面都是一段美好回忆 ✨</p>
-    <div class="cube-viewport">
-      <div class="cube" id="photoCube">
-        <div class="cube-face cube-face-front">
-          <img src="assets/Lucky_photos/IMG_0497.jpg" alt="">
-        </div>
-        <div class="cube-face cube-face-back">
-          <img src="assets/Lucky_photos/IMG_0501.jpg" alt="">
-        </div>
-        <div class="cube-face cube-face-right">
-          <img src="assets/Lucky_photos/IMG_0502.jpg" alt="">
-        </div>
-        <div class="cube-face cube-face-left">
-          <img src="assets/Lucky_photos/IMG_0503.jpg" alt="">
-        </div>
-        <div class="cube-face cube-face-top">
-          <img src="assets/Lucky_photos/IMG_0505.jpg" alt="">
-        </div>
-        <div class="cube-face cube-face-bottom">
-          <img src="assets/Lucky_photos/IMG_0507.jpg" alt="">
-        </div>
-      </div>
-    </div>
-    <div class="cube-controls">
-      <button class="cube-control-btn clickable" id="btn-pause">暂停旋转</button>
-      <button class="cube-control-btn clickable" id="btn-speed">加速旋转</button>
-    </div>
-  </section>
-
-  <!-- ===== SPIRAL TIMELINE ===== -->
-  <section id="timeline">
-    <h2 class="section-title">🌊 Lucky 的这一年</h2>
-    <p class="section-subtitle">滑动时间轴，回顾过去一年的精彩故事 📖</p>
-    <div class="timeline-track">
-      <div class="timeline-line"></div>
-      <div class="tl-item" data-icon="🌸">
-        <div class="tl-month">Spring · 三月</div>
-        <div class="tl-title">新的开始</div>
-        <div class="tl-desc">春天的第一缕阳光里，Lucky 开始了全新的旅程。就像汉顿总是想成为英雄一样，她也在追逐自己的梦想。</div>
-      </div>
-      <div class="tl-item" data-icon="🌞">
-        <div class="tl-month">Summer · 六月</div>
-        <div class="tl-title">夏日冒险</div>
-        <div class="tl-desc">在灿烂的阳光下，和朋友们一起去海边玩耍。小百合说："和Lucky在一起的夏天，是最开心的夏天！"</div>
-      </div>
-      <div class="tl-item" data-icon="🍂">
-        <div class="tl-month">Autumn · 九月</div>
-        <div class="tl-title">收获的季节</div>
-        <div class="tl-desc">秋天带来了丰收的喜悦。Lucky 在这个季节里收获了成长和感动，就像一太郎的发明一样——虽然过程曲折，但结果总是温暖的。</div>
-      </div>
-      <div class="tl-item" data-icon="❄️">
-        <div class="tl-month">Winter · 十二月</div>
-        <div class="tl-title">温暖的冬日</div>
-        <div class="tl-desc">冬天虽冷，但有朋友们的陪伴就很温暖。小玉说："冬天最好的事情，就是和Lucky一起吃火锅！"</div>
-      </div>
-      <div class="tl-item" data-icon="🎂">
-        <div class="tl-month">Birthday · 今天</div>
-        <div class="tl-title">属于你的日子！</div>
-        <div class="tl-desc">一整年的故事汇聚到了今天。汉顿和所有朋友们都在这里，只为对你说一句——生日快乐，Lucky！你是我们最珍贵的朋友！💖</div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== GIFT BOX ===== -->
   <section id="gift">
-    <h2 class="section-title">🎁 一份特别的礼物</h2>
-    <p class="section-subtitle">点击礼物盒，打开属于你的惊喜 🎀</p>
+    <h2 class="section-title">一份特别的礼物</h2>
+    <p class="section-subtitle">点击礼物盒，打开属于你的惊喜</p>
     <div class="gift-container">
       <img class="gift-img clickable" src="assets/gift_box.png" alt="神秘礼物">
     </div>
@@ -455,7 +530,7 @@
   <footer>
     <div class="footer-wave">
       <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
-        <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1380,20 1440,30 L1440,60 L0,60 Z" fill="rgba(184,169,232,0.12)" />
+        <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1380,20 1440,30 L1440,60 L0,60 Z" fill="rgba(248,211,71,0.12)" />
       </svg>
     </div>
     <div class="footer-chars">🐟🐙🐸🦑</div>
@@ -466,6 +541,17 @@
 
   <!-- External Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="script.core.js"></script>
+  <script src="script.effects.js"></script>
+  <script src="script.parallax.js"></script>
+  <script src="script.bubbles.js"></script>
+  <script src="script.envelope.js"></script>
+  <script src="script.cards.js"></script>
+  <script src="script.carousel.js"></script>
+  <script src="script.bouquet.js"></script>
+  <script src="script.cake.js"></script>
+  <script src="script.cube.js"></script>
+  <script src="script.gift.js"></script>
   <script src="script.js"></script>
 </body>
 

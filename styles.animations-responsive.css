@@ -1,0 +1,182 @@
+/* ===== ANIMATIONS ===== */
+@keyframes heartbeat {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+}
+
+@keyframes sparkle {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes rainbow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hintFloat {
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(6px);
+  }
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+
+
+@keyframes flicker {
+  0% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scaleY(1.1) scaleX(0.9);
+    opacity: 0.8;
+  }
+}
+
+@keyframes wiggle {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-3deg);
+  }
+
+  75% {
+    transform: rotate(3deg);
+  }
+}
+
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .cube-viewport {
+    width: 200px;
+    height: 200px;
+  }
+
+  .cube-face {
+    width: 200px;
+    height: 200px;
+  }
+
+  .cube-face-front {
+    transform: translateZ(100px);
+  }
+
+  .cube-face-back {
+    transform: rotateY(180deg) translateZ(100px);
+  }
+
+  .cube-face-right {
+    transform: rotateY(90deg) translateZ(100px);
+  }
+
+  .cube-face-left {
+    transform: rotateY(-90deg) translateZ(100px);
+  }
+
+  .cube-face-top {
+    transform: rotateX(90deg) translateZ(100px);
+  }
+
+  .cube-face-bottom {
+    transform: rotateX(-90deg) translateZ(100px);
+  }
+
+  .tl-item {
+    width: 80%;
+    margin-left: 10% !important;
+    transform: translateY(30px) !important;
+  }
+
+  .tl-item.visible {
+    transform: translateY(0) !important;
+  }
+
+  .tl-item::before {
+    display: none;
+  }
+
+  .timeline-line {
+    left: 10px;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  section {
+    padding: 60px 16px;
+  }
+}
