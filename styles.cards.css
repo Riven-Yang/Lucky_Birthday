@@ -6,6 +6,8 @@
   perspective: 1000px;
   max-width: 1100px;
   margin: 0 auto;
+  position: relative;
+  z-index: 10;
 }
 
 .char-card {
@@ -37,8 +39,8 @@
 /* 每个角色的主体色（卡片随角色主色） */
 .char-card[data-theme="hangyodon"] {
   --card-accent: #2FA1CB;
-  --card-bg: #E6F8FF;
-  --card-bg-alt: #EAF7FA;
+  --card-bg: #D4F1FB;
+  --card-bg-alt: #E3F8FC;
 }
 
 .char-card[data-theme="sayuri"] {
@@ -55,8 +57,8 @@
 
 .char-card[data-theme="itaro"] {
   --card-accent: #5292E5;
-  --card-bg: #EDF1F7;
-  --card-bg-alt: #E7F7FF;
+  --card-bg: #DCE7F5;
+  --card-bg-alt: #DFEFFF;
 }
 
 .char-card[data-theme]:hover .card-front,
@@ -66,6 +68,7 @@
 
 /* ---- 正面 ---- */
 .card-front {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -153,6 +156,68 @@
   margin-bottom: 14px;
 }
 
+/* ---- 背面角色剪影装饰 ---- */
+.card-back-silhouette {
+  position: absolute;
+  width: 55%;
+  height: auto;
+  max-height: 65%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.08;
+  filter: brightness(0);
+}
+
+/* 汉顿剪影稍小 */
+.char-card[data-theme="hangyodon"] .card-back-silhouette {
+  filter: brightness(0) saturate(100%) invert(55%) sepia(50%) saturate(400%) hue-rotate(155deg);
+  opacity: 0.14;
+  width: 45%;
+  max-height: 55%;
+}
+
+.char-card[data-theme="sayuri"] .card-back-silhouette {
+  filter: brightness(0) saturate(100%) invert(65%) sepia(30%) saturate(500%) hue-rotate(310deg);
+  opacity: 0.12;
+}
+
+.char-card[data-theme="otamaro"] .card-back-silhouette {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(50%) saturate(400%) hue-rotate(10deg);
+  opacity: 0.16;
+}
+
+.char-card[data-theme="itaro"] .card-back-silhouette {
+  filter: brightness(0) saturate(100%) invert(50%) sepia(60%) saturate(400%) hue-rotate(195deg);
+  opacity: 0.12;
+}
+
+/* 四种位置变体，差异化边距 */
+.card-back-silhouette.silhouette-tr {
+  top: -4%;
+  right: -6%;
+}
+
+.card-back-silhouette.silhouette-bl {
+  bottom: -6%;
+  left: -8%;
+}
+
+.card-back-silhouette.silhouette-br {
+  bottom: -10%;
+  right: -5%;
+}
+
+.card-back-silhouette.silhouette-tl {
+  top: -3%;
+  left: -7%;
+}
+
+.card-back .blessing {
+  position: relative;
+  z-index: 1;
+}
+
 /* ---- 响应式 ---- */
 @media (max-width: 900px) {
   .cards-grid {
@@ -186,9 +251,12 @@
   }
 
   .section-subtitle {
-    font-size: clamp(14px, 3.2vw, 20px);
-    padding: 9px 18px 10px;
-    margin-bottom: 34px;
+    font-size: clamp(12px, 3vw, 18px);
+    /* reduced */
+    padding: 6px 16px 8px;
+    /* reduced */
+    margin-bottom: 24px;
+    /* reduced */
   }
 }
 
@@ -229,4 +297,3 @@
     padding: 6px 11px;
   }
 }
-

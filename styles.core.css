@@ -14,7 +14,8 @@
   --text-light: #4E7A88;
   --white: #FFFFFF;
   --shadow: rgba(78, 122, 136, 0.22);
-  --glow: rgba(139, 208, 221, 0.4);
+  --font-rounded-title: 'ZCOOL KuaiLe', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Hiragino Sans GB', 'YouYuan', 'Nunito', 'Quicksand', sans-serif;
+  --font-rounded-regular: 'ZCOOL KuaiLe', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Hiragino Sans GB', 'YouYuan', 'Nunito', 'Quicksand', sans-serif;
 }
 
 /* ===== CUSTOM CURSOR ===== */
@@ -115,20 +116,33 @@ body {
   opacity: 0.45;
 }
 
-.parallax-doodles.doodles-1 {
+.parallax-doodles.doodles-shell {
   z-index: 5;
-  top: 14vh;
-  left: 6vw;
-  width: min(420px, 36vw);
+  top: 18vh;
+  left: 12vw;
+  width: min(150px, 20vw);
   height: auto;
+  opacity: 0.6;
+  transform: rotate(-15deg);
 }
 
-.parallax-doodles.doodles-2 {
+.parallax-doodles.doodles-palm {
   z-index: 5;
-  top: 66vh;
-  right: 4vw;
-  width: min(440px, 38vw);
+  top: 60vh;
+  right: 6vw;
+  width: min(220px, 28vw);
   height: auto;
+  opacity: 0.55;
+  transform: rotate(10deg);
+}
+
+.parallax-doodles.doodles-waves {
+  z-index: 4;
+  top: 86vh;
+  left: 8vw;
+  width: min(280px, 35vw);
+  height: auto;
+  opacity: 0.5;
 }
 
 .theme-copy {
@@ -312,7 +326,7 @@ section.visible {
 section:not(#hero):not(#handon-parade) {
   overflow: hidden;
   border-radius: 42px;
-  margin-top: 36px;
+  margin-top: 64px;
   background: rgba(255, 255, 255, 0.66);
   border: 1px solid rgba(255, 255, 255, 0.86);
   box-shadow: 0 24px 56px rgba(78, 122, 136, 0.22);
@@ -351,14 +365,14 @@ section:not(#hero):not(#handon-parade)::before {
 }
 
 .section-title {
-  font-family: 'Nunito', 'Quicksand', sans-serif;
+  font-family: var(--font-rounded-title);
   font-size: clamp(32px, 5.2vw, 64px);
   line-height: 1.05;
   text-align: center;
-  color: #6E2C37;
-  font-weight: 900;
+  color: #4082c8;
+  font-weight: normal;
   letter-spacing: 0.02em;
-  text-shadow: 0 3px 0 rgba(255, 245, 177, 0.9);
+  text-shadow: 0 3px 0 rgba(249, 186, 234, 0.9);
   margin-bottom: 14px;
   position: relative;
 }
@@ -369,12 +383,12 @@ section:not(#hero):not(#handon-parade)::before {
   position: relative;
   z-index: 0;
   text-align: center;
-  font-family: 'Nunito', 'Quicksand', sans-serif;
-  font-weight: 800;
-  font-size: clamp(16px, 2vw, 36px);
-  color: #6E2C37;
-  margin: 0 auto 42px;
-  padding: 12px 30px 14px;
+  font-family: var(--font-rounded-regular);
+  font-weight: 400;
+  font-size: clamp(14px, 1.8vw, 24px);
+  color: #3B7BBF;
+  margin: 0 auto 34px;
+  padding: 8px 24px 10px;
   background: transparent;
   border: none;
   box-shadow: none;
@@ -387,20 +401,46 @@ section:not(#hero):not(#handon-parade)::before {
   z-index: -1;
   background-repeat: no-repeat;
   background-size: 100% 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M14 2C28 2 35 4.5 50 4.5C65 4.5 72 2 86 2C93.18 2 99 7.82 99 15C99 22.18 93.18 28 86 28C72 28 65 25.5 50 25.5C35 25.5 28 28 14 28C6.82 28 1 22.18 1 15C1 7.82 6.82 2 14 2Z' fill='%23FFFFFF' stroke='%23D9E6EA' stroke-width='0.8'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M10 2C30 3 40 4.5 50 4.5C60 4.5 70 3 90 2C96 1.8 98 6 98 15C98 24 96 28.2 90 28C70 27 60 25.5 50 25.5C40 25.5 30 27 10 28C4 28.2 2 24 2 15C2 6 4 1.8 10 2Z' fill='%23FFFFFF' stroke='none'/%3E%3C/svg%3E");
   filter: drop-shadow(0 10px 20px rgba(78, 122, 136, 0.08));
+}
+
+/* ===== GLOBAL FLOATING ICONS ===== */
+.floating-icon {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  width: var(--size);
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.8;
+  transform: rotate(var(--rot)) translateY(0);
+  animation: floatIcon var(--dur) ease-in-out var(--del) infinite alternate;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.05));
+}
+
+@keyframes floatIcon {
+  0% {
+    transform: rotate(var(--rot)) translateY(0) scale(1);
+  }
+
+  100% {
+    transform: rotate(calc(var(--rot) + 12deg)) translateY(-20px) scale(1.05);
+  }
 }
 
 /* ===== HERO ===== */
 #hero {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding-top: 88px;
-  padding-bottom: 132px;
+  padding-top: 60px;
+  padding-bottom: 80px;
   opacity: 1;
   transform: none;
 }
@@ -415,17 +455,18 @@ section:not(#hero):not(#handon-parade)::before {
 }
 
 .hero-title {
-  font-family: 'Quicksand', sans-serif;
+  font-family: 'Nunito', sans-serif;
   font-size: clamp(36px, 8vw, 72px);
   font-weight: 800;
-  background: linear-gradient(135deg, #71C6D6, #8BD0DD, #E2F2F7, #E383A8, #71C6D6);
+  background: linear-gradient(135deg, #4082C8, #E383A8, #FFB347, #4082C8);
   background-size: 300% 300%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: rainbow 4s ease infinite;
+  animation: rainbow 8s ease-in-out infinite;
   margin: 0 0 10px;
-  text-shadow: none;
+  filter:
+    drop-shadow(2px 0px 0px rgba(255, 255, 255, 0.9)) drop-shadow(-2px 0px 0px rgba(255, 255, 255, 0.9)) drop-shadow(0px 2px 0px rgba(255, 255, 255, 0.9)) drop-shadow(0px -2px 0px rgba(255, 255, 255, 0.9)) drop-shadow(0 4px 8px rgba(64, 130, 200, 0.25));
 }
 
 .hero-sub {
@@ -438,7 +479,7 @@ section:not(#hero):not(#handon-parade)::before {
 
 .hero-theme-copy {
   margin-top: 14px;
-  margin-bottom: 92px;
+  margin-bottom: 32px;
   padding: 10px 18px 11px;
   border-radius: 36px;
   background: rgba(255, 255, 255, 0.72);
@@ -475,15 +516,24 @@ section:not(#hero):not(#handon-parade)::before {
 }
 
 .scroll-hint {
-  position: absolute;
+  position: fixed;
   left: 50%;
-  bottom: 40px;
+  bottom: 25px;
+  top: auto;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
+  z-index: 1000;
   animation: hintFloat 2s ease-in-out infinite;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.scroll-hint.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .scroll-hint-text {
@@ -517,4 +567,3 @@ section:not(#hero):not(#handon-parade)::before {
   top: -9px;
   transform: rotate(-45deg);
 }
-

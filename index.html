@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Nunito:wght@400;600;700&family=Quicksand:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=M+PLUS+Rounded+1c:wght@400;700;800&family=Nunito:wght@400;600;700&family=Quicksand:wght@500;600;700;800&family=ZCOOL+KuaiLe&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -25,26 +25,40 @@
     <div class="parallax-blob blob-3" data-depth="0.12" data-drift="16"></div>
     <div class="parallax-blob blob-4" data-depth="0.16" data-drift="-12"></div>
 
-    <svg class="parallax-doodles doodles-1" data-depth="0.1" data-drift="10" viewBox="0 0 440 160" preserveAspectRatio="none">
-      <g fill="none" stroke="#71C6D6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M64 98c24 0 24-36 0-36s-24 36 0 36Z" />
-        <path d="M50 80h28M64 66v28" />
-        <path d="M152 46c8 0 8-12 0-12s-8 12 0 12Z" />
-        <path d="M226 116c12-30 48-30 60 0" />
-        <path d="M208 134c18-10 42-10 62 0" />
-        <path d="M340 42c22 0 22-30 0-30s-22 30 0 30Z" />
-      </g>
+    <!-- Beach Themed Silhouette 1: Shell & Starfish -->
+    <svg class="parallax-doodles doodles-shell" data-depth="0.1" data-drift="12" viewBox="0 0 100 100"
+      preserveAspectRatio="xMidYMid meet">
+      <!-- Shell -->
+      <path
+        d="M 35 75 Q 20 70 15 55 Q 10 40 30 35 Q 40 20 60 25 Q 75 10 90 30 Q 95 45 80 60 Q 90 75 70 85 Q 50 95 35 75"
+        fill="none" stroke="#71C6D6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 35 75 Q 30 50 30 35 M 35 75 Q 45 40 60 25 M 35 75 Q 60 50 80 60" fill="none" stroke="#71C6D6"
+        stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- Small Starfish -->
+      <path d="M 15 15 L 20 10 L 25 20 L 35 22 L 25 30 L 28 40 L 20 32 L 12 40 L 15 30 L 5 22 Z" fill="none"
+        stroke="#71C6D6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+        transform="scale(0.8) translate(-5, 0)" />
     </svg>
 
-    <svg class="parallax-doodles doodles-2" data-depth="0.14" data-drift="-14" viewBox="0 0 460 180" preserveAspectRatio="none">
-      <g fill="none" stroke="#E383A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M68 58c18-22 52-22 70 0" />
-        <path d="M92 52c-10-12-30-10-38 3" />
-        <path d="M122 52c10-12 30-10 38 3" />
-        <path d="M248 126c26 0 26-36 0-36s-26 36 0 36Z" />
-        <path d="M244 74v12M252 74v12" />
-        <path d="M340 152c10-14 30-14 40 0" />
-      </g>
+    <!-- Beach Themed Silhouette 2: Palm Tree Leaf -->
+    <svg class="parallax-doodles doodles-palm" data-depth="0.14" data-drift="-15" viewBox="0 0 100 100"
+      preserveAspectRatio="xMidYMid meet">
+      <path
+        d="M 10 90 C 20 60 40 30 90 10 C 70 30 65 55 50 70 C 40 50 45 35 60 25 C 45 40 40 55 45 75 C 30 60 25 45 30 30 C 20 45 15 65 30 85 C 15 75 10 65 15 50 C 5 65 0 80 10 90 Z"
+        fill="none" stroke="#E383A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+
+    <!-- Beach Themed Silhouette 3: Sun & Waves -->
+    <svg class="parallax-doodles doodles-waves" data-depth="0.06" data-drift="8" viewBox="0 0 120 60"
+      preserveAspectRatio="xMidYMid meet">
+      <circle cx="90" cy="20" r="10" fill="none" stroke="#F1C258" stroke-width="3" />
+      <path
+        d="M 90 2 V 6 M 90 34 V 38 M 72 20 H 76 M 104 20 H 108 M 77 7 L 80 10 M 103 33 L 100 30 M 77 33 L 80 30 M 103 7 L 100 10"
+        fill="none" stroke="#F1C258" stroke-width="2" stroke-linecap="round" />
+      <path d="M 10 50 Q 25 35 40 50 T 70 50 T 100 50" fill="none" stroke="#4ECDC4" stroke-width="3"
+        stroke-linecap="round" />
+      <path d="M 0 40 Q 15 25 30 40 T 60 40 T 90 40" fill="none" stroke="#4ECDC4" stroke-width="3"
+        stroke-linecap="round" />
     </svg>
 
     <div class="theme-copy copy-left" data-depth="0.05">SEA OF WISHES</div>
@@ -69,24 +83,20 @@
   <section id="hero">
     <img class="hero-img" src="assets/hero_characters.png" alt="汉顿和朋友们为Lucky庆生">
     <h1 class="hero-title">Happy Birthday Lucky!</h1>
-    <p class="hero-sub">🐟 汉顿和朋友们为你准备了一个特别的惊喜 🎉</p>
+    <p class="hero-sub">今天是Lucky的生日，三丽鸥的大家都聚集于此</p>
     <div class="hero-theme-copy">
       <svg viewBox="0 0 220 32" aria-hidden="true">
         <path d="M6 20c12-12 28-12 40 0M54 20c12-12 28-12 40 0M102 20c12-12 28-12 40 0M150 20c12-12 28-12 40 0" />
       </svg>
-      <p class="hero-copy-en">SEA BREEZE · COLOR BLOCK STAGE · FRIENDSHIP WISHES</p>
-      <p class="hero-copy-cn">滑动时色块层层遮挡展开，让每段祝福像舞台剧一样登场</p>
+      <p class="hero-copy-en">BEST WISHES TO LUCKY</p>
     </div>
-    <div class="scroll-hint" aria-label="向下滑动查看更多">
-      <span class="scroll-hint-text">向下滑动</span>
-      <span class="scroll-hint-arrow" aria-hidden="true"></span>
-    </div>
+
   </section>
 
   <!-- ===== CHARACTER BLESSING CARDS ===== -->
   <section id="characters">
-    <h2 class="section-title">来自朋友们的祝福</h2>
-    <p class="section-subtitle">点击卡片，翻转查看专属祝福</p>
+    <h2 class="section-title">汉顿和朋友们的祝福</h2>
+    <p class="section-subtitle">点击卡片，翻转查看祝福</p>
     <div class="cards-grid">
       <!-- Hangyodon -->
       <div class="char-card clickable" data-theme="hangyodon">
@@ -98,7 +108,7 @@
           <p class="card-desc">中国出生的半人鱼。他很会逗人开心，但实际上却是个孤独的浪漫主义者。他一直梦想成为英雄，但不知为何总是事与愿违。</p>
         </div>
         <div class="card-face card-back">
-          <div class="char-emoji">🐟</div>
+          <img class="card-back-silhouette silhouette-tr" src="assets/汉顿.png" alt="" aria-hidden="true">
           <div class="blessing">Lucky！今天是你的生日耶～<br>虽然我总是想当英雄却搞砸，<br>但保护你的笑容这件事<br>我绝不会搞砸！<br>生日快乐！💙</div>
         </div>
       </div>
@@ -109,10 +119,10 @@
             <img src="assets/小百合.png" alt="小百合">
           </div>
           <h3>小百合</h3>
-          <p class="card-desc">一只开朗、精力充沛、乐观、好奇的雌性章鱼。Hangyodon 最好的朋友。</p>
+          <p class="card-desc">一只开朗、精力充沛、乐观、好奇的雌性章鱼。汉顿最好的朋友。</p>
         </div>
         <div class="card-face card-back">
-          <div class="char-emoji">🐙</div>
+          <img class="card-back-silhouette silhouette-bl" src="assets/小百合.png" alt="" aria-hidden="true">
           <div class="blessing">Lucky 姐姐～<br>你知道吗？<br>全世界最幸运的人<br>就是和你做朋友的人哦！<br>永远爱你～🌸</div>
         </div>
       </div>
@@ -126,7 +136,7 @@
           <p class="card-desc">一只蝌蚪男孩。他是个贪吃鬼，没有任何喜好，还喜欢再要一份。</p>
         </div>
         <div class="card-face card-back">
-          <div class="char-emoji">🍰</div>
+          <img class="card-back-silhouette silhouette-br" src="assets/大田鸮.png" alt="" aria-hidden="true">
           <div class="blessing">Lucky！听说今天有蛋糕！<br>虽然我很想全部吃掉...<br>但最大那块留给你！<br>（其他的都是我的嘿嘿）<br>生日快乐！🎂</div>
         </div>
       </div>
@@ -140,7 +150,7 @@
           <p class="card-desc">一个性格一丝不苟、固执得像电脑一样的鱿鱼男孩。他的爱好是发明创造，但他总是发明一些没用的东西。</p>
         </div>
         <div class="card-face card-back">
-          <div class="char-emoji">🔧</div>
+          <img class="card-back-silhouette silhouette-tl" src="assets/伊太郎.png" alt="" aria-hidden="true">
           <div class="blessing">Lucky 同学，经我精密计算：<br>你的快乐指数今日应提升300%。<br>我发明了一台"永恒幸福机"——<br>虽然还没成功...<br>但你的笑容就是最好的原型！⚡
           </div>
         </div>
@@ -151,7 +161,7 @@
   <!-- ===== CHARACTER CAROUSEL ===== -->
   <section id="carousel">
     <h2 class="section-title">三丽鸥明星送祝福</h2>
-    <p class="section-subtitle">点击角色查看专属祝福气泡</p>
+    <p class="section-subtitle">点击角色查看祝福气泡</p>
     <div class="carousel-wrapper">
       <button class="carousel-arrow carousel-prev clickable" aria-label="上一个">‹</button>
       <div class="carousel-viewport">
@@ -213,7 +223,21 @@
     <p class="section-subtitle">点击花朵，逐朵绽放每一句祝福</p>
     <div class="bouquet-container">
       <div class="interactive-bouquet">
-        <div class="bouquet-wrapper-back"></div>
+        <div class="peeking-stems">
+          <div class="peeking-stem stem-1"></div>
+          <div class="peeking-stem stem-2"></div>
+          <div class="peeking-stem stem-3"></div>
+          <div class="peeking-stem stem-4"></div>
+          <div class="peeking-stem stem-5"></div>
+        </div>
+        <div class="bouquet-wrapper-back">
+          <div class="ruffle-edge re-1"></div>
+          <div class="ruffle-edge re-2"></div>
+          <div class="ruffle-edge re-3"></div>
+          <div class="ruffle-edge re-4"></div>
+          <div class="ruffle-edge re-5"></div>
+          <div class="ruffle-edge re-6"></div>
+        </div>
 
         <!-- Flower 0: Rose (玫瑰) -->
         <div class="flower-unit type-rose" data-index="0">
@@ -306,8 +330,18 @@
           </div>
         </div>
 
-        <div class="bouquet-wrapper-front"></div>
-        <div class="bouquet-ribbon"></div>
+        <div class="bouquet-wrapper-front">
+          <div class="front-fold fold-center"></div>
+          <div class="front-fold fold-left"></div>
+          <div class="front-fold fold-right"></div>
+        </div>
+        <div class="bouquet-ribbon">
+          <div class="bow-tail bow-tail-l"></div>
+          <div class="bow-tail bow-tail-r"></div>
+          <div class="bow-loop bow-loop-l"></div>
+          <div class="bow-loop bow-loop-r"></div>
+          <div class="bow-knot"></div>
+        </div>
       </div>
     </div>
     <div class="blessings-wrap">
@@ -322,31 +356,31 @@
   <!-- ===== HANDON PARADE ===== -->
   <section id="handon-parade">
     <div class="parade-track">
-        <div class="parade-item"><img src="assets/汉顿轮播/打招呼.png" alt="打招呼" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/侧身.png" alt="侧身" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/四叶草.png" alt="四叶草" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/跳跃.png" alt="跳跃" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/发呆.png" alt="发呆" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/弹吉他.png" alt="弹吉他" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/拥抱.png" alt="拥抱" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/蛋糕.png" alt="蛋糕" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/礼物.png" alt="礼物" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/倾倒.png" alt="倾倒" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/趴下.png" alt="趴下" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/挥手.png" alt="挥手" loading="lazy"></div>
-        <!-- Duplicated for seamless loop -->
-        <div class="parade-item"><img src="assets/汉顿轮播/打招呼.png" alt="打招呼" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/侧身.png" alt="侧身" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/四叶草.png" alt="四叶草" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/跳跃.png" alt="跳跃" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/发呆.png" alt="发呆" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/弹吉他.png" alt="弹吉他" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/拥抱.png" alt="拥抱" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/蛋糕.png" alt="蛋糕" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/礼物.png" alt="礼物" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/倾倒.png" alt="倾倒" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/趴下.png" alt="趴下" loading="lazy"></div>
-        <div class="parade-item"><img src="assets/汉顿轮播/挥手.png" alt="挥手" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/打招呼.png" alt="打招呼" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/侧身.png" alt="侧身" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/四叶草.png" alt="四叶草" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/跳跃.png" alt="跳跃" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/发呆.png" alt="发呆" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/弹吉他.png" alt="弹吉他" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/拥抱.png" alt="拥抱" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/蛋糕.png" alt="蛋糕" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/礼物.png" alt="礼物" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/倾倒.png" alt="倾倒" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/趴下.png" alt="趴下" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/挥手.png" alt="挥手" loading="lazy"></div>
+      <!-- Duplicated for seamless loop -->
+      <div class="parade-item"><img src="assets/汉顿轮播/打招呼.png" alt="打招呼" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/侧身.png" alt="侧身" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/四叶草.png" alt="四叶草" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/跳跃.png" alt="跳跃" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/发呆.png" alt="发呆" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/弹吉他.png" alt="弹吉他" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/拥抱.png" alt="拥抱" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/蛋糕.png" alt="蛋糕" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/礼物.png" alt="礼物" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/倾倒.png" alt="倾倒" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/趴下.png" alt="趴下" loading="lazy"></div>
+      <div class="parade-item"><img src="assets/汉顿轮播/挥手.png" alt="挥手" loading="lazy"></div>
     </div>
   </section>
 
@@ -397,13 +431,27 @@
       <!-- Layer 1: Bottom tier body -->
       <div class="cake-layer layer-bottom-body cake-hidden">
         <div class="tier-body"></div>
-        <div class="tier-dots">
-          <span style="background:#F8D347"></span>
-          <span style="background:#FFCBA4"></span>
-          <span style="background:#FFE4A0"></span>
-          <span style="background:#D4941A"></span>
-          <span style="background:#FFAA7A"></span>
+        <!-- Fondant Decorations -->
+        <div class="tier-decals">
+          <svg class="star-decal" style="left: 14%; top: 35%; transform: rotate(-10deg);" viewBox="0 0 24 24">
+            <path
+              d="M12,2.5l2.8,5.7c0.1,0.2 0.3,0.4 0.6,0.4l6.3,0.9l-4.6,4.4c-0.2,0.2 -0.3,0.5 -0.2,0.7l1.1,6.3l-5.6,-3c-0.2,-0.1 -0.5,-0.1 -0.8,0l-5.6,3l1.1,-6.3c0,-0.3 -0.1,-0.5 -0.2,-0.7l-4.6,-4.4l6.3,-0.9c0.3,0 0.5,-0.2 0.6,-0.4L12,2.5z"
+              stroke="#FFE66D" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+          <svg class="heart-decal" style="left: 50%; top: 40%; transform: translateX(-50%) rotate(5deg);"
+            viewBox="0 0 24 24">
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              stroke="#E383A8" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+          <svg class="star-decal" style="right: 14%; top: 32%; transform: rotate(15deg);" viewBox="0 0 24 24">
+            <path
+              d="M12,2.5l2.8,5.7c0.1,0.2 0.3,0.4 0.6,0.4l6.3,0.9l-4.6,4.4c-0.2,0.2 -0.3,0.5 -0.2,0.7l1.1,6.3l-5.6,-3c-0.2,-0.1 -0.5,-0.1 -0.8,0l-5.6,3l1.1,-6.3c0,-0.3 -0.1,-0.5 -0.2,-0.7l-4.6,-4.4l6.3,-0.9c0.3,0 0.5,-0.2 0.6,-0.4L12,2.5z"
+              stroke="#FFE66D" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
         </div>
+
+
       </div>
 
       <!-- Layer 2: Bottom tier cream (spreads on) -->
@@ -438,7 +486,6 @@
       <!-- Layer 4: Top tier body -->
       <div class="cake-layer layer-top-body cake-hidden">
         <div class="tier-body"></div>
-        <div class="tier-heart">♡</div>
       </div>
 
       <!-- Layer 5: Top tier cream (spreads on) -->
@@ -469,6 +516,7 @@
             <div class="flame-inner"></div>
             <div class="flame-inner"></div>
           </div>
+          <div class="candle-wick"></div>
           <div class="candle-stick"></div>
           <div class="smoke"></div>
         </div>
@@ -478,6 +526,7 @@
             <div class="flame-inner"></div>
             <div class="flame-inner"></div>
           </div>
+          <div class="candle-wick"></div>
           <div class="candle-stick"></div>
           <div class="smoke"></div>
         </div>
@@ -487,6 +536,7 @@
             <div class="flame-inner"></div>
             <div class="flame-inner"></div>
           </div>
+          <div class="candle-wick"></div>
           <div class="candle-stick"></div>
           <div class="smoke"></div>
         </div>
@@ -525,6 +575,12 @@
       </p>
     </div>
   </section>
+
+  <!-- ===== SCROLL HINT (fixed to viewport bottom) ===== -->
+  <div class="scroll-hint" aria-label="向下滑动查看更多">
+    <span class="scroll-hint-text">向下滑动</span>
+    <span class="scroll-hint-arrow" aria-hidden="true"></span>
+  </div>
 
   <!-- ===== FOOTER ===== -->
   <footer>

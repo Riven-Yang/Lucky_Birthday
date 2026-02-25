@@ -121,16 +121,16 @@
 .plate-top {
   width: 280px;
   height: 24px;
-  background: radial-gradient(ellipse at 40% 30%, #ffffff 0%, #f5eed8 60%, #e8dcc0 100%);
+  background: radial-gradient(ellipse at 40% 30%, #F0F9FA 0%, #E2F2F7 60%, #B5E5EF 100%);
   border-radius: 50%;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1), inset 0 -2px 6px rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 16px rgba(181, 229, 239, 0.4), inset 0 -2px 6px rgba(255, 255, 255, 0.8);
 }
 
 .plate-shadow {
   width: 260px;
   height: 14px;
   margin: -4px auto 0;
-  background: radial-gradient(ellipse, rgba(180, 160, 120, 0.25) 0%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(139, 208, 221, 0.45) 0%, transparent 70%);
   border-radius: 50%;
 }
 
@@ -146,26 +146,36 @@
   width: 100%;
   height: 100%;
   border-radius: 18px 18px 22px 22px;
-  background: linear-gradient(135deg, #FFFAF0 0%, #FFF5E1 50%, #FFECC0 100%);
-  box-shadow: 0 6px 20px rgba(139, 101, 66, 0.15), inset 0 -8px 16px rgba(248, 211, 71, 0.1), inset 0 4px 8px rgba(255, 255, 255, 0.6);
+  background: linear-gradient(135deg, #E2F2F7 0%, #8BD0DD 50%, #71C6D6 100%);
+  box-shadow: 0 6px 20px rgba(113, 198, 214, 0.4), inset 0 -8px 16px rgba(56, 148, 163, 0.25), inset 0 4px 8px rgba(255, 255, 255, 0.7);
 }
 
-.tier-dots {
+.tier-decals {
   position: absolute;
-  bottom: 20px;
+  top: 0;
   left: 0;
   width: 100%;
-  display: flex;
-  justify-content: space-evenly;
-  padding: 0 20px;
+  height: 100%;
+  pointer-events: none;
 }
 
-.tier-dots span {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+.tier-decals .star-decal {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  fill: #FFF5B1;
+  filter: drop-shadow(0 3px 6px rgba(113, 198, 214, 0.45));
 }
+
+.tier-decals .heart-decal {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  fill: #F0C1D3;
+  filter: drop-shadow(0 3px 6px rgba(113, 198, 214, 0.45));
+}
+
+
 
 /* ---- Layer 2: Bottom Cream ---- */
 .layer-bottom-cream {
@@ -178,8 +188,8 @@
 }
 
 .layer-bottom-cream .cream-morph-path {
-  fill: #FFF5E1;
-  filter: drop-shadow(0 4px 8px rgba(248, 211, 71, 0.3));
+  fill: #FFFFFF;
+  filter: drop-shadow(0 6px 8px rgba(139, 208, 221, 0.45));
 }
 
 /* ---- Layer 3: Fruits ---- */
@@ -208,8 +218,8 @@
   width: 100%;
   height: 100%;
   border-radius: 16px 16px 20px 20px;
-  background: linear-gradient(135deg, #FFECC0 0%, #FFE4A0 50%, #F8D347 100%);
-  box-shadow: 0 4px 16px rgba(139, 101, 66, 0.2), inset 0 -6px 12px rgba(248, 211, 71, 0.15), inset 0 4px 8px rgba(255, 255, 255, 0.5);
+  background: linear-gradient(135deg, #FDECF2 0%, #F0C1D3 50%, #E383A8 100%);
+  box-shadow: 0 4px 16px rgba(227, 131, 168, 0.4), inset 0 -6px 12px rgba(198, 102, 138, 0.25), inset 0 4px 8px rgba(255, 255, 255, 0.6);
 }
 
 .tier-heart {
@@ -218,8 +228,8 @@
   left: 50%;
   transform: translateX(-50%);
   font-size: 32px;
-  color: #D4941A;
-  text-shadow: 0 2px 8px rgba(212, 148, 26, 0.3);
+  color: #FF4757;
+  text-shadow: 0 2px 8px rgba(255, 71, 87, 0.4);
 }
 
 /* ---- Layer 5: Top Cream ---- */
@@ -233,8 +243,8 @@
 }
 
 .layer-top-cream .cream-morph-path {
-  fill: #FFFAF0;
-  filter: drop-shadow(0 3px 7px rgba(248, 211, 71, 0.25));
+  fill: #FFFFFF;
+  filter: drop-shadow(0 5px 7px rgba(227, 131, 168, 0.35));
 }
 
 .cream-morph-svg {
@@ -272,12 +282,21 @@
   filter: brightness(1.2);
 }
 
+.candle-wick {
+  width: 2px;
+  height: 8px;
+  background-color: #5A2B22;
+  border-radius: 1px;
+  margin-top: -6px;
+  z-index: 0;
+}
+
 .candle-stick {
   width: 10px;
   height: 40px;
-  background: repeating-linear-gradient(180deg, #F8D347 0px, #F8D347 5px, #ffffff 5px, #ffffff 10px);
+  background: repeating-linear-gradient(180deg, #E383A8 0px, #E383A8 5px, #ffffff 5px, #ffffff 10px);
   border-radius: 3px 3px 0 0;
-  box-shadow: 0 2px 6px rgba(139, 101, 66, 0.3);
+  box-shadow: 0 2px 6px rgba(227, 131, 168, 0.4);
 }
 
 .candle-flame-new {
@@ -285,6 +304,7 @@
   height: 24px;
   position: relative;
   transition: opacity 0.6s ease, transform 0.6s ease;
+  z-index: 2;
 }
 
 .candle-flame-new .flame-inner {
@@ -458,4 +478,3 @@
 .blow-btn.hidden {
   display: none;
 }
-

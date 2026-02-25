@@ -9,11 +9,13 @@ document.addEventListener('DOMContentLoaded', () => {
     'initEnvelope',
     'initSectionReveal',
     'initCardFlip',
+    'initFloatingIcons',
     'initCarousel',
     'initBouquet',
     'initCake',
     'initPhotoCube',
-    'initGift'
+    'initGift',
+    'initScrollHint'
   ];
 
   initOrder.forEach((name) => {

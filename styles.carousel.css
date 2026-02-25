@@ -11,7 +11,7 @@
   justify-content: center;
   gap: 12px;
   max-width: 1060px;
-  margin: 0 auto;
+  margin: 18px auto 0;
   position: relative;
 }
 
@@ -246,4 +246,3 @@
     font-size: 18px;
   }
 }
-
