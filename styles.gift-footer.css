@@ -14,9 +14,6 @@
   filter: drop-shadow(0 12px 36px var(--shadow));
   transition: transform 0.3s ease;
   animation: wiggle 2s ease-in-out infinite;
-  background: radial-gradient(circle, #fff 50%, transparent 100%);
-  border-radius: 24px;
-  padding: 8px;
 }
 
 .gift-img:hover {
@@ -25,6 +22,28 @@
 
 .gift-img.opened {
   animation: none;
+}
+
+.gift-video {
+  display: none;
+  width: 100%;
+  /* Source video has light letterboxing; use effective content ratio to remove top/bottom black bars. */
+  aspect-ratio: 15 / 8;
+  max-width: 600px;
+  border-radius: 24px;
+  box-shadow: 0 12px 48px var(--shadow);
+  margin: 0 auto;
+  background: transparent;
+  border: none;
+  outline: none;
+  object-fit: cover;
+  object-position: center center;
+  overflow: hidden;
+}
+
+.gift-video.show {
+  display: block;
+  animation: fadeIn 0.8s ease forwards;
 }
 
 .gift-message {
@@ -111,4 +130,3 @@ footer {
   opacity: 0;
   transition: none;
 }
-

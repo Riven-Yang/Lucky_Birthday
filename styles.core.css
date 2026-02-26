@@ -14,8 +14,8 @@
   --text-light: #4E7A88;
   --white: #FFFFFF;
   --shadow: rgba(78, 122, 136, 0.22);
-  --font-rounded-title: 'ZCOOL KuaiLe', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Hiragino Sans GB', 'YouYuan', 'Nunito', 'Quicksand', sans-serif;
-  --font-rounded-regular: 'ZCOOL KuaiLe', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Hiragino Sans GB', 'YouYuan', 'Nunito', 'Quicksand', sans-serif;
+  --font-rounded-title: 'Long Cang', 'ZCOOL KuaiLe', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Hiragino Sans GB', 'YouYuan', 'Nunito', 'Quicksand', sans-serif;
+  --font-rounded-regular: 'Nunito', 'Quicksand', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Hiragino Sans GB', 'YouYuan', sans-serif;
 }
 
 /* ===== CUSTOM CURSOR ===== */
@@ -113,36 +113,52 @@ body {
 
 .parallax-doodles {
   position: absolute;
-  opacity: 0.45;
+  /* Use multiply blending and low opacity for a soft background silhouette effect */
+  mix-blend-mode: multiply;
+  filter: opacity(0.22) grayscale(0.2) contrast(1.2);
+  pointer-events: none;
+  height: auto;
+  will-change: transform;
+}
+
+.parallax-doodles.doodles-conch {
+  z-index: 5;
+  top: 12vh;
+  left: 8vw;
+  width: min(120px, 15vw);
+  transform: rotate(-25deg);
+}
+
+.parallax-doodles.doodles-coral {
+  z-index: 5;
+  top: 48vh;
+  right: 6vw;
+  width: min(150px, 18vw);
+  transform: rotate(15deg);
 }
 
 .parallax-doodles.doodles-shell {
-  z-index: 5;
-  top: 18vh;
-  left: 12vw;
-  width: min(150px, 20vw);
-  height: auto;
-  opacity: 0.6;
-  transform: rotate(-15deg);
-}
-
-.parallax-doodles.doodles-palm {
-  z-index: 5;
-  top: 60vh;
-  right: 6vw;
-  width: min(220px, 28vw);
-  height: auto;
-  opacity: 0.55;
+  z-index: 4;
+  top: 72vh;
+  left: 10vw;
+  width: min(110px, 14vw);
   transform: rotate(10deg);
 }
 
-.parallax-doodles.doodles-waves {
-  z-index: 4;
-  top: 86vh;
-  left: 8vw;
-  width: min(280px, 35vw);
-  height: auto;
-  opacity: 0.5;
+.parallax-doodles.doodles-anchor {
+  z-index: 6;
+  top: 105vh;
+  right: 12vw;
+  width: min(90px, 12vw);
+  transform: rotate(-15deg);
+}
+
+.parallax-doodles.doodles-whale {
+  z-index: 5;
+  top: 88vh;
+  left: 38vw;
+  width: min(180px, 25vw);
+  transform: rotate(5deg);
 }
 
 .theme-copy {
@@ -276,7 +292,9 @@ body {
 
 .open-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 0 #5A2B22;
+  box-shadow: 0 8px 0 #F8D347;
+  background: #5A2B22;
+  color: #F8D347;
 }
 
 .open-btn:active {
@@ -376,6 +394,7 @@ section:not(#hero):not(#handon-parade)::before {
   margin-bottom: 14px;
   position: relative;
 }
+
 
 .section-subtitle {
   width: fit-content;

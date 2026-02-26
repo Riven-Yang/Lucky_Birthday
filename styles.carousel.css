@@ -180,11 +180,11 @@
 /* 角色头顶对话气泡（绝对定位在 #carousel 内，不受 viewport 裁切） */
 .char-bubble {
   position: absolute;
-  width: 220px;
+  width: 260px;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(12px);
-  border-radius: 14px;
-  padding: 14px 16px;
+  border-radius: 16px;
+  padding: 16px 20px;
   box-shadow: 0 6px 24px var(--shadow);
   opacity: 0;
   transform: scale(0.85) translateY(8px);
@@ -204,26 +204,26 @@
 .char-bubble::after {
   content: '';
   position: absolute;
-  bottom: -8px;
+  bottom: -10px;
   left: 50%;
   transform: translateX(-50%);
   width: 0;
   height: 0;
-  border-left: 10px solid transparent;
-  border-right: 10px solid transparent;
-  border-top: 10px solid rgba(255, 255, 255, 0.95);
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 12px solid rgba(255, 255, 255, 0.95);
 }
 
 .char-bubble-name {
   font-family: 'Quicksand', sans-serif;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--lavender);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .char-bubble-text {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--text);
 }

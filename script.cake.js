@@ -74,7 +74,7 @@
         hint.textContent = '✨ 闭上眼睛许个愿望吧……';
 
         setTimeout(() => {
-          hint.textContent = '现在点击蜡烛吹灭它们 🌬️';
+          hint.textContent = '点击蜡烛吹灭它们';
           candleUnits.forEach((unit, i) => {
             unit.classList.add('clickable');
 

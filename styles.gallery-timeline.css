@@ -84,7 +84,13 @@
   font-weight: bold;
   cursor: pointer;
   box-shadow: 0px 6px 0px var(--text);
-  transition: transform 0.1s, box-shadow 0.1s;
+  transition: transform 0.1s, box-shadow 0.1s, background-color 0.1s, color 0.1s;
+}
+
+.cube-control-btn:hover {
+  background-color: var(--text);
+  color: var(--lavender);
+  box-shadow: 0px 6px 0px var(--lavender);
 }
 
 .cube-control-btn:active,
@@ -190,4 +196,3 @@
   line-height: 1.6;
   color: var(--text-light);
 }
-
