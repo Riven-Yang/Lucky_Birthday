@@ -497,3 +497,18 @@
 .blow-btn.hidden {
   display: none;
 }
+
+/* ===== CAKE MOBILE ===== */
+@media (max-width: 768px) {
+  .cake-builder {
+    transform: scale(0.85);
+    transform-origin: top center;
+    margin-bottom: -40px;
+  }
+
+  .blow-btn {
+    padding: 10px 24px;
+    font-size: 1rem;
+    margin-top: 10px;
+  }
+}

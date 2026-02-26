@@ -172,11 +172,16 @@
 
   .cards-grid {
     grid-template-columns: 1fr;
-    max-width: 320px;
+    max-width: 300px;
     margin: 0 auto;
   }
 
   section {
-    padding: 60px 16px;
+    padding: 40px 14px;
+  }
+
+  section:not(#hero):not(#handon-parade) {
+    margin-top: 36px;
+    border-radius: 28px;
   }
 }

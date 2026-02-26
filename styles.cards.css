@@ -229,6 +229,38 @@
   .cards-grid {
     grid-template-columns: 1fr;
     max-width: 280px;
+    gap: 18px;
+  }
+
+  .char-card {
+    height: 300px;
+  }
+
+  .card-front {
+    padding: 20px 14px 18px;
+  }
+
+  .card-front img {
+    max-width: 120px;
+    max-height: 130px;
+  }
+
+  .card-front h3 {
+    font-size: 16px;
+    margin: 6px 0 4px;
+  }
+
+  .card-front .card-desc {
+    font-size: 11px;
+  }
+
+  .card-back {
+    padding: 20px 16px;
+  }
+
+  .card-back .blessing {
+    font-size: 13px;
+    line-height: 1.7;
   }
 }
 

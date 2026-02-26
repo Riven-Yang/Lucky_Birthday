@@ -130,3 +130,24 @@ footer {
   opacity: 0;
   transition: none;
 }
+
+/* ===== GIFT/FOOTER MOBILE ===== */
+@media (max-width: 768px) {
+  .gift-message {
+    padding: 24px 18px;
+    margin-top: 20px;
+  }
+
+  .gift-message h3 {
+    font-size: 22px;
+  }
+
+  .gift-message p {
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  footer {
+    padding: 40px 16px 30px;
+  }
+}
