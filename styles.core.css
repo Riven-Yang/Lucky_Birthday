@@ -1,3 +1,12 @@
+/* ===== CUSTOM FONTS ===== */
+@font-face {
+  font-family: 'ShanHai';
+  src: url('assets/字体/ShanHaiZhongXiaYeWuYuW-2.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ===== DESIGN TOKENS ===== */
 :root {
   --pink: #E383A8;
@@ -383,7 +392,7 @@ section:not(#hero):not(#handon-parade)::before {
 }
 
 .section-title {
-  font-family: var(--font-rounded-title);
+  font-family: 'ShanHai', var(--font-rounded-title);
   font-size: clamp(32px, 5.2vw, 64px);
   line-height: 1.05;
   text-align: center;

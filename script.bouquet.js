@@ -105,7 +105,9 @@
           spawnSparkles(flower);
 
           setTimeout(() => {
-            if (blessingTags[index]) blessingTags[index].classList.add('show');
+            if (blessingTags[index]) {
+              blessingTags[index].classList.add('show');
+            }
           }, 300);
         }, 350);
       });
